@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 900 330" role="img" aria-label="OfiGest: taula bakarretik hiru taulara" xmlns="http://www.w3.org/2000/svg"><style>
+text{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.f-blue{fill:#efe8fa;stroke:#5b3a99;stroke-width:1.6}
+.f-teal{fill:#f1e8fc;stroke:#8a4fc9;stroke-width:1.6}
+.f-amber{fill:#fff1d6;stroke:#c98a12;stroke-width:1.6}
+.f-coral{fill:#fde4de;stroke:#c4553a;stroke-width:1.6}
+.f-green{fill:#e3f4e1;stroke:#3f8a3a;stroke-width:1.6}
+.f-purple{fill:#fbe6f3;stroke:#b0408f;stroke-width:1.6}
+.f-grey{fill:#f4f1f8;stroke:#ab9fc0;stroke-width:1.4}
+.f-grey2{fill:#fbfafd;stroke:#8b7fa3;stroke-width:1.6}
+.f-white{fill:#fff;stroke:#8b7fa3;stroke-width:1.3}
+.f-navy{fill:#3b1f66;stroke:#3b1f66}
+.f-navy2{fill:#c4553a;stroke:#c4553a}
+.f-code{fill:#2a1847;stroke:#2a1847}
+.cl1{fill:#fff;stroke:#d6cce4;stroke-width:1}
+.cl2{fill:#f6f3fa;stroke:#d6cce4;stroke-width:1}
+.c-teal{fill:#e6d8fa;stroke:#d6cce4}.c-amber{fill:#ffe9bd;stroke:#d6cce4}.c-purple{fill:#f8d6ea;stroke:#d6cce4}
+.c-coral{fill:#fbd3c9;stroke:#d6cce4}.c-green{fill:#d5efd1;stroke:#d6cce4}.c-blue{fill:#e2d6f5;stroke:#d6cce4}
+.c-amberS{fill:#ffd36b;stroke:#c98a12;stroke-width:2.5}
+.ln{stroke:#5b3a99;stroke-width:2;fill:none}
+.ln2{stroke:#ab9fc0;stroke-width:1.6;fill:none}
+.ln.dash{stroke-dasharray:6 5}
+.ln-t{stroke:#8a4fc9;stroke-width:2.2;fill:none}.ln-a{stroke:#c98a12;stroke-width:2.2;fill:none}.ln-p{stroke:#b0408f;stroke-width:2.2;fill:none}
+.ln-g{stroke:#2f7d3a;stroke-width:2;fill:none}.ln-c{stroke:#c4553a;stroke-width:2;fill:none}.ln-b{stroke:#5b3a99;stroke-width:2;fill:none}
+.th{font-size:17px;font-weight:700;fill:#3b1f66}
+.th2{font-size:15px;font-weight:700;fill:#3b1f66}
+.th2r{font-size:16px;font-weight:700;fill:#c4553a}
+.tt{font-size:14px;fill:#3d3550}
+.ts{font-size:12.5px;fill:#675d78}
+.tsg{font-size:12.5px;fill:#2f7d3a}
+.tk{font-size:12.5px;font-weight:700;fill:#4f2a85;letter-spacing:.06em}
+.tb{font-size:11px;font-weight:700;fill:#3b1f66}
+.tw{font-size:14px;font-weight:700;fill:#fff}
+.tws{font-size:12px;font-weight:700;fill:#fff}
+.tm{font-size:13px;fill:#3b1f66;font-family:Consolas,Menlo,monospace}
+.tcode{font-size:15px;fill:#e6d4fb;font-family:Consolas,Menlo,monospace}
+.tred{font-size:14px;font-weight:700;fill:#c4553a}
+.tgreen{font-size:15px;font-weight:700;fill:#2f7d3a}
+.tblue{font-size:15px;font-weight:700;fill:#5b3a99}
+.tamber{font-size:15px;font-weight:700;fill:#a26d07}
+.tdig{font-size:30px;font-weight:700;fill:#3b1f66;font-family:Consolas,Menlo,monospace}
+.tdigL{font-size:46px;font-weight:800;fill:#3b1f66;font-family:Consolas,Menlo,monospace}
+.tbig{font-size:34px;font-weight:700;fill:#3b1f66}
+
+</style><defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b3a99"/></marker>
+    <marker id="ar-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a4fc9"/></marker>
+    <marker id="ar-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c98a12"/></marker>
+    <marker id="ar-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b0408f"/></marker>
+    <marker id="ar-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f7d3a"/></marker>
+    <marker id="ar-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c4553a"/></marker>
+    <marker id="ar-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b3a99"/></marker>
+  </defs><rect x="60" y="16" width="780" height="50" rx="12" class="f-coral"/><text x="450" y="47" class="tt" text-anchor="middle">Excel zaharra:  faktura · bezeroa · hiria · produktua · unitateak · prezioa  (dena taula bakarrean)</text><line x1="450" y1="70" x2="450" y2="112" class="ln" marker-end="url(#ar)"/><text x="462" y="96" class="ts" text-anchor="start">berrantolatu</text><rect x="40" y="122" width="220" height="36" rx="6" class="f-navy"/><text x="150" y="146" class="tw" text-anchor="middle">BEZEROAK</text><rect x="40" y="158" width="220" height="30" class="cl1"/><text x="54" y="178" class="tm" text-anchor="start">id</text><rect x="218" y="163" width="28" height="20" rx="10" class="f-amber"/><text x="232.0" y="177" class="tb" text-anchor="middle">GP</text><rect x="40" y="188" width="220" height="30" class="cl1"/><text x="54" y="208" class="tm" text-anchor="start">izena</text><rect x="40" y="218" width="220" height="30" class="cl1"/><text x="54" y="238" class="tm" text-anchor="start">hiria</text><rect x="340" y="122" width="220" height="36" rx="6" class="f-navy"/><text x="450" y="146" class="tw" text-anchor="middle">FAKTURAK</text><rect x="340" y="158" width="220" height="30" class="cl1"/><text x="354" y="178" class="tm" text-anchor="start">id</text><rect x="518" y="163" width="28" height="20" rx="10" class="f-amber"/><text x="532.0" y="177" class="tb" text-anchor="middle">GP</text><rect x="340" y="188" width="220" height="30" class="cl1"/><text x="354" y="208" class="tm" text-anchor="start">bezero_id</text><rect x="518" y="193" width="28" height="20" rx="10" class="f-coral"/><text x="532.0" y="207" class="tb" text-anchor="middle">KG</text><rect x="340" y="218" width="220" height="30" class="cl1"/><text x="354" y="238" class="tm" text-anchor="start">produktu_id</text><rect x="518" y="223" width="28" height="20" rx="10" class="f-coral"/><text x="532.0" y="237" class="tb" text-anchor="middle">KG</text><rect x="340" y="248" width="220" height="30" class="cl1"/><text x="354" y="268" class="tm" text-anchor="start">unitateak</text><rect x="340" y="278" width="220" height="30" class="cl1"/><text x="354" y="298" class="tm" text-anchor="start">salmenta_prezioa</text><rect x="640" y="122" width="220" height="36" rx="6" class="f-navy"/><text x="750" y="146" class="tw" text-anchor="middle">PRODUKTUAK</text><rect x="640" y="158" width="220" height="30" class="cl1"/><text x="654" y="178" class="tm" text-anchor="start">id</text><rect x="818" y="163" width="28" height="20" rx="10" class="f-amber"/><text x="832.0" y="177" class="tb" text-anchor="middle">GP</text><rect x="640" y="188" width="220" height="30" class="cl1"/><text x="654" y="208" class="tm" text-anchor="start">izena</text><rect x="640" y="218" width="220" height="30" class="cl1"/><text x="654" y="238" class="tm" text-anchor="start">egungo_prezioa</text><path d="M340,203 C300,203 300,173 264,173" class="ln" marker-end="url(#ar)"/><path d="M560,233 C600,233 600,173 636,173" class="ln" marker-end="url(#ar)"/></svg>

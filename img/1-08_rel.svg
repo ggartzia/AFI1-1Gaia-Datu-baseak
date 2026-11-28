@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 900 305" role="img" aria-label="BEZEROAK eta FAKTURAK taulen arteko erlazioa" xmlns="http://www.w3.org/2000/svg"><style>
+text{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.f-blue{fill:#efe8fa;stroke:#5b3a99;stroke-width:1.6}
+.f-teal{fill:#f1e8fc;stroke:#8a4fc9;stroke-width:1.6}
+.f-amber{fill:#fff1d6;stroke:#c98a12;stroke-width:1.6}
+.f-coral{fill:#fde4de;stroke:#c4553a;stroke-width:1.6}
+.f-green{fill:#e3f4e1;stroke:#3f8a3a;stroke-width:1.6}
+.f-purple{fill:#fbe6f3;stroke:#b0408f;stroke-width:1.6}
+.f-grey{fill:#f4f1f8;stroke:#ab9fc0;stroke-width:1.4}
+.f-grey2{fill:#fbfafd;stroke:#8b7fa3;stroke-width:1.6}
+.f-white{fill:#fff;stroke:#8b7fa3;stroke-width:1.3}
+.f-navy{fill:#3b1f66;stroke:#3b1f66}
+.f-navy2{fill:#c4553a;stroke:#c4553a}
+.f-code{fill:#2a1847;stroke:#2a1847}
+.cl1{fill:#fff;stroke:#d6cce4;stroke-width:1}
+.cl2{fill:#f6f3fa;stroke:#d6cce4;stroke-width:1}
+.c-teal{fill:#e6d8fa;stroke:#d6cce4}.c-amber{fill:#ffe9bd;stroke:#d6cce4}.c-purple{fill:#f8d6ea;stroke:#d6cce4}
+.c-coral{fill:#fbd3c9;stroke:#d6cce4}.c-green{fill:#d5efd1;stroke:#d6cce4}.c-blue{fill:#e2d6f5;stroke:#d6cce4}
+.c-amberS{fill:#ffd36b;stroke:#c98a12;stroke-width:2.5}
+.ln{stroke:#5b3a99;stroke-width:2;fill:none}
+.ln2{stroke:#ab9fc0;stroke-width:1.6;fill:none}
+.ln.dash{stroke-dasharray:6 5}
+.ln-t{stroke:#8a4fc9;stroke-width:2.2;fill:none}.ln-a{stroke:#c98a12;stroke-width:2.2;fill:none}.ln-p{stroke:#b0408f;stroke-width:2.2;fill:none}
+.ln-g{stroke:#2f7d3a;stroke-width:2;fill:none}.ln-c{stroke:#c4553a;stroke-width:2;fill:none}.ln-b{stroke:#5b3a99;stroke-width:2;fill:none}
+.th{font-size:17px;font-weight:700;fill:#3b1f66}
+.th2{font-size:15px;font-weight:700;fill:#3b1f66}
+.th2r{font-size:16px;font-weight:700;fill:#c4553a}
+.tt{font-size:14px;fill:#3d3550}
+.ts{font-size:12.5px;fill:#675d78}
+.tsg{font-size:12.5px;fill:#2f7d3a}
+.tk{font-size:12.5px;font-weight:700;fill:#4f2a85;letter-spacing:.06em}
+.tb{font-size:11px;font-weight:700;fill:#3b1f66}
+.tw{font-size:14px;font-weight:700;fill:#fff}
+.tws{font-size:12px;font-weight:700;fill:#fff}
+.tm{font-size:13px;fill:#3b1f66;font-family:Consolas,Menlo,monospace}
+.tcode{font-size:15px;fill:#e6d4fb;font-family:Consolas,Menlo,monospace}
+.tred{font-size:14px;font-weight:700;fill:#c4553a}
+.tgreen{font-size:15px;font-weight:700;fill:#2f7d3a}
+.tblue{font-size:15px;font-weight:700;fill:#5b3a99}
+.tamber{font-size:15px;font-weight:700;fill:#a26d07}
+.tdig{font-size:30px;font-weight:700;fill:#3b1f66;font-family:Consolas,Menlo,monospace}
+.tdigL{font-size:46px;font-weight:800;fill:#3b1f66;font-family:Consolas,Menlo,monospace}
+.tbig{font-size:34px;font-weight:700;fill:#3b1f66}
+
+</style><defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b3a99"/></marker>
+    <marker id="ar-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a4fc9"/></marker>
+    <marker id="ar-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c98a12"/></marker>
+    <marker id="ar-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b0408f"/></marker>
+    <marker id="ar-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f7d3a"/></marker>
+    <marker id="ar-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c4553a"/></marker>
+    <marker id="ar-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b3a99"/></marker>
+  </defs><text x="195" y="36" class="th" text-anchor="middle">BEZEROAK</text><rect x="40" y="48" width="70" height="34" class="f-navy"/><text x="75.0" y="70.0" class="tw" text-anchor="middle">ID</text><rect x="110" y="48" width="130" height="34" class="f-navy"/><text x="175.0" y="70.0" class="tw" text-anchor="middle">Izena</text><rect x="240" y="48" width="110" height="34" class="f-navy"/><text x="295.0" y="70.0" class="tw" text-anchor="middle">Hiria</text><rect x="40" y="82" width="70" height="34" class="c-teal"/><text x="75.0" y="104.0" class="tt" text-anchor="middle">1</text><rect x="110" y="82" width="130" height="34" class="c-teal"/><text x="175.0" y="104.0" class="tt" text-anchor="middle">Argi SL</text><rect x="240" y="82" width="110" height="34" class="c-teal"/><text x="295.0" y="104.0" class="tt" text-anchor="middle">Bilbo</text><rect x="40" y="116" width="70" height="34" class="c-amber"/><text x="75.0" y="138.0" class="tt" text-anchor="middle">2</text><rect x="110" y="116" width="130" height="34" class="c-amber"/><text x="175.0" y="138.0" class="tt" text-anchor="middle">Mendi SL</text><rect x="240" y="116" width="110" height="34" class="c-amber"/><text x="295.0" y="138.0" class="tt" text-anchor="middle">Gasteiz</text><rect x="40" y="150" width="70" height="34" class="c-purple"/><text x="75.0" y="172.0" class="tt" text-anchor="middle">3</text><rect x="110" y="150" width="130" height="34" class="c-purple"/><text x="175.0" y="172.0" class="tt" text-anchor="middle">Itsaso SL</text><rect x="240" y="150" width="110" height="34" class="c-purple"/><text x="295.0" y="172.0" class="tt" text-anchor="middle">Donostia</text><text x="680" y="36" class="th" text-anchor="middle">FAKTURAK</text><rect x="520" y="48" width="90" height="34" class="f-navy"/><text x="565.0" y="70.0" class="tw" text-anchor="middle">Faktura</text><rect x="610" y="48" width="110" height="34" class="f-navy"/><text x="665.0" y="70.0" class="tw" text-anchor="middle">Bezero ID</text><rect x="720" y="48" width="120" height="34" class="f-navy"/><text x="780.0" y="70.0" class="tw" text-anchor="middle">Zenbatekoa</text><rect x="520" y="82" width="90" height="34" class="cl1"/><text x="565.0" y="104.0" class="tt" text-anchor="middle">101</text><rect x="610" y="82" width="110" height="34" class="c-teal"/><text x="665.0" y="104.0" class="tt" text-anchor="middle">1</text><rect x="720" y="82" width="120" height="34" class="cl1"/><text x="780.0" y="104.0" class="tt" text-anchor="middle">250 €</text><rect x="520" y="116" width="90" height="34" class="cl2"/><text x="565.0" y="138.0" class="tt" text-anchor="middle">102</text><rect x="610" y="116" width="110" height="34" class="c-amber"/><text x="665.0" y="138.0" class="tt" text-anchor="middle">2</text><rect x="720" y="116" width="120" height="34" class="cl2"/><text x="780.0" y="138.0" class="tt" text-anchor="middle">450 €</text><rect x="520" y="150" width="90" height="34" class="cl1"/><text x="565.0" y="172.0" class="tt" text-anchor="middle">103</text><rect x="610" y="150" width="110" height="34" class="c-teal"/><text x="665.0" y="172.0" class="tt" text-anchor="middle">1</text><rect x="720" y="150" width="120" height="34" class="cl1"/><text x="780.0" y="172.0" class="tt" text-anchor="middle">180 €</text><rect x="520" y="184" width="90" height="34" class="cl2"/><text x="565.0" y="206.0" class="tt" text-anchor="middle">104</text><rect x="610" y="184" width="110" height="34" class="c-purple"/><text x="665.0" y="206.0" class="tt" text-anchor="middle">3</text><rect x="720" y="184" width="120" height="34" class="cl2"/><text x="780.0" y="206.0" class="tt" text-anchor="middle">320 €</text><path d="M518,99 C440,99 430,99 354,99" class="ln-t" marker-end="url(#ar-t)"/><path d="M518,133 C440,133 430,133 354,133" class="ln-a" marker-end="url(#ar-a)"/><path d="M518,167 C440,167 430,99 354,99" class="ln-t" marker-end="url(#ar-t)"/><path d="M518,201 C440,201 430,167 354,167" class="ln-p" marker-end="url(#ar-p)"/><rect x="44" y="222" width="156" height="20" rx="10" class="f-amber"/><text x="122.0" y="236" class="tb" text-anchor="middle">GP: gako primarioa</text><rect x="560" y="230" width="132" height="20" rx="10" class="f-coral"/><text x="626.0" y="244" class="tb" text-anchor="middle">KG: kanpo-gakoa</text><text x="450" y="290" class="ts" text-anchor="middle">Bezeroaren datuak behin gordetzen dira; fakturek haren IDa bakarrik erabiltzen dute.</text></svg>

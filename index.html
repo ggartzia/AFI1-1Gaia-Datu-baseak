@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="eu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. Gaia · Datu-baseak enpresan</title>
+<link rel="stylesheet" href="css/liburua.css">
+</head>
+<body>
+<div id="progress"></div>
+<header class="hero">
+ <div class="hero-in">
+  <span class="kicker">Ofimatika eta informazioaren prozesamendua · 2. hiruhilekoa</span>
+  <h1>1. Gaia · Datu-baseak enpresan</h1>
+  <p class="sub">Exceletik datu-baseetara: datuak nola antolatu, zergatik erabiltzen dituzten enpresek datu-baseak eta nola diseinatzen den lehen taula bat. Administrazioa eta Finantzak · Goi-mailako heziketa-zikloa.</p>
+  <div class="chips"><span>⏱ 7 ordu · 1. astea</span><span>✎ 36 ariketa</span><span>◎ Aurretiazko ezagutzarik ez</span><span>⊞ Excel + MySQL</span></div>
+  <div class="hero-tools">
+   <input id="student" placeholder="Ikaslearen izen-abizenak" aria-label="Ikaslearen izena">
+   <button class="btn" onclick="print()">Inprimatu / PDF</button>
+  </div>
+ </div>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="Aurkibidea">
+ <div class="ttl">Aurkibidea</div>
+ <div class="score-box">Auto-zuzendutako ariketak: <b id="scoreTxt">0</b>
+  <div class="bar"><i id="scoreBar"></i></div>
+  <button id="resetAll" class="btn ghost small" style="margin-top:8px">Aurrerapena ezabatu</button>
+ </div>
+ <a href="#s0"><b>◎</b>Gaiaren aurkezpena</a>
+ <a href="#s1"><b>1</b>Datuak eta informazioa</a>
+ <a href="#s2"><b>2</b>Informazioaren kudeaketa enpresan</a>
+ <a href="#s3"><b>3</b>Zer da datu-base bat?</a>
+ <a href="#s4"><b>4</b>Datu-baseak kudeatzeko sistemak</a>
+ <a href="#s5"><b>5</b>Excel eta MySQL</a>
+ <a href="#s6"><b>6</b>Datu-base baten egitura</a>
+ <a href="#s7"><b>7</b>Datu motak</a>
+ <a href="#s8"><b>8</b>Datuen kalitatea eta osotasuna</a>
+ <a href="#s9"><b>9</b>Datu-baseen segurtasuna</a>
+ <a href="#s10"><b>10</b>Praktika gidatua: OfiGest SL</a>
+ <a href="#s11"><b>11</b>Jarduera integratzailea</a>
+ <a href="#s12"><b>12</b>Autoebaluazioa</a>
+ <a href="#s13"><b>13</b>Hiztegi teknikoa</a>
+ <a href="#s14"><b>14</b>Ikasitakoaren egiaztapena</a>
+</nav>
+
+<main>
+
+<!-- ============ 0 ============ -->
+<section class="sec" id="s0">
+ <div class="sec-head"><span class="sec-n">◎</span><h2>Gaiaren aurkezpena</h2></div>
+ <p class="lead">Hiruhileko honetan <b>datu-baseak</b> landuko ditugu. Lehen astean ez dugu programarik instalatuko: Excel erabiliko dugu datuak antolatzen ikasteko eta datu-base batek zer arazo konpontzen dituen ulertzeko.</p>
+ <figure class="fig"><img src="img/1-01_roadmap.svg" alt="Hiruhilekoaren ibilbidea: 10 aste, 70 ordu. Gaur 1. astean gaude." width="990" height="228" loading="lazy"><figcaption><b>1.1 irudia.</b> Hiruhilekoaren ibilbidea: 10 aste, 70 ordu. Gaur 1. astean gaude.</figcaption></figure>
+ <h3>Ikaskuntza-helburuak</h3>
+ <div class="grid2">
+  <div class="card"><h5>Ulertu</h5><p>Datuak eta informazioa bereiztea, eta enpresek datu-baseak zergatik erabiltzen dituzten ulertzea.</p></div>
+  <div class="card"><h5>Identifikatu</h5><p>Taulak, eremuak, erregistroak, balioak eta gako primarioa ezagutzea.</p></div>
+  <div class="card"><h5>Aukeratu</h5><p>Eremu bakoitzerako datu mota egokia hautatzea (INT, DECIMAL, VARCHAR, DATE…).</p></div>
+  <div class="card"><h5>Antolatu</h5><p>Informazio errepikatua detektatzea eta taula bakarra hainbat taulatan banatzea.</p></div>
+  <div class="card"><h5>Zaindu</h5><p>Datuen kalitate-, osotasun- eta segurtasun-arazoak identifikatzea.</p></div>
+ </div>
+ <div class="co tip"><span class="co-t">Nola erabili liburu hau</span>
+  <p>Ariketa gehienak <b>auto-zuzentzen</b> dira: erantzun, sakatu <b>Zuzendu</b> eta ikusi emaitza. Txartelak sailkatzeko, sakatu txartela eta gero kutxa (edo arrastatu). Irudiak handitzeko, sakatu haien gainean. Idatzizko erantzunak nabigatzaile honetan bertan gordetzen dira.</p>
+ </div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section class="sec" id="s1">
+ <div class="sec-head"><span class="sec-n">1</span><h2>Datuak eta informazioa</h2></div>
+
+ <h3>1.1. Zer da datu bat?</h3>
+ <div class="co def"><span class="co-t">Definizioa</span>
+  <p><span class="term">Datua</span> <span class="es">(dato)</span> pertsona, objektu, gertaera edo egoera bati buruzko oinarrizko adierazpena da: zenbaki bat, hitz bat, data bat edo beste edozein balio.</p>
+ </div>
+ <p>Datu isolatu batek ez du beti esanahi argirik; <b>testuingurua</b> behar du. <code>250</code> zenbakia prezio bat, kopuru bat edo identifikatzaile bat izan daiteke.</p>
+ <div class="tblw"><table class="compact"><thead><tr><th>Datua</th><th>Esanahi posiblea</th></tr></thead><tbody>
+  <tr><td>250</td><td>Prezioa</td></tr><tr><td>Bilbo</td><td>Bezeroaren hiria</td></tr><tr><td>15/01/2027</td><td>Fakturaren data</td></tr>
+  <tr><td>48</td><td>Stocka</td></tr><tr><td>Ordainduta</td><td>Fakturaren egoera</td></tr><tr><td>48001</td><td>Posta-kodea</td></tr></tbody></table></div>
+
+ <h3>1.2. Zer da informazioa?</h3>
+ <div class="co def"><span class="co-t">Definizioa</span>
+  <p><span class="term">Informazioa</span> <span class="es">(información)</span> testuinguru batean antolatu, interpretatu eta prozesatu diren datuen multzoa da. Esanahia du eta erabakiak hartzeko balio du.</p>
+ </div>
+ <figure class="fig"><img src="img/1-02_dikw.svg" alt="Datuetatik erabakietara: datu isolatuak testuinguruarekin informazio bihurtzen dira, eta informazioa aztertuta erabakiak hartzen dira." width="900" height="310" loading="lazy"><figcaption><b>1.2 irudia.</b> Datuetatik erabakietara: datu isolatuak testuinguruarekin informazio bihurtzen dira, eta informazioa aztertuta erabakiak hartzen dira.</figcaption></figure>
+
+ <h3>1.3. Datuen prozesamendua</h3>
+ <p><span class="term">Datuen prozesamendua</span> <span class="es">(procesamiento de datos)</span> datuak informazio erabilgarri bihurtzeko egiten diren eragiketen multzoa da. Hiru fase ditu:</p>
+ <figure class="fig"><img src="img/1-03_proc.svg" alt="Datuen prozesamenduaren hiru faseak. Irteerako informazioak erabakiak eragiten ditu, eta erabaki horiek datu berriak sortzen dituzte." width="900" height="240" loading="lazy"><figcaption><b>1.3 irudia.</b> Datuen prozesamenduaren hiru faseak. Irteerako informazioak erabakiak eragiten ditu, eta erabaki horiek datu berriak sortzen dituzte.</figcaption></figure>
+ <div class="co exm"><span class="co-t">Adibidea · Asteko salmentak</span>
+  <div class="tblw"><table class="compact"><thead><tr><th>Produktua</th><th>Salmenta</th></tr></thead><tbody>
+   <tr><td>Inprimagailua</td><td>150 €</td></tr><tr><td>Ordenagailua</td><td>650 €</td></tr><tr><td>Teklatua</td><td>25 €</td></tr><tr><td>Monitorea</td><td>175 €</td></tr></tbody></table></div>
+  <p>Prozesatu ondoren: <b>guztira 1.000 €</b>; 4 salmenta; <b>batezbestekoa 250 €</b>; handiena 650 € (ordenagailua); txikiena 25 € (teklatua). Zuzendaritzak informazio hori erabil dezake, adibidez, zein produktu sustatu erabakitzeko.</p>
+ </div>
+
+ <div class="ex" id="ex1">
+  <div class="ex-head"><span class="ex-num">1. ariketa</span><span class="ex-title">Datua ala informazioa?</span><span class="tag auto">Auto-zuzenketa</span></div>
+  <div class="ex-body">
+   <p>Sailkatu txartel bakoitza dagokion kutxan. <span class="hint">Sakatu txartela eta gero kutxa, edo arrastatu.</span></p>
+   <div class="sorter">
+    <div class="pool">
+     <span class="chip" data-cat="i">Bezeroen % 35 Gasteizen bizi da</span><span class="chip" data-cat="d">350</span>
+     <span class="chip" data-cat="d">2027/01/15</span><span class="chip" data-cat="i">Enpresak 350 bezero ditu</span>
+     <span class="chip" data-cat="i">Urtarrileko fakturazioa 15.000 €-koa da</span><span class="chip" data-cat="d">Gasteiz</span>
+     <span class="chip" data-cat="d">45</span><span class="chip" data-cat="i">Fakturen % 90 ordainduta dago</span>
+     <span class="chip" data-cat="d">Ordainduta</span><span class="chip" data-cat="i">Biltegian 45 inprimagailu daude</span>
+    </div>
+    <div class="buckets">
+     <div class="bucket" data-cat="d"><h5>Datua</h5></div>
+     <div class="bucket" data-cat="i"><h5>Informazioa</h5></div>
+    </div>
+   </div>
+   <p>Aukeratu bi txartel eta arrazoitu zergatik sailkatu dituzun horrela:</p>
+   <textarea></textarea>
+  </div>
+ </div>
+
+ <div class="ex" id="ex2">
+  <div class="ex-head"><span class="ex-num">2. ariketa</span><span class="ex-title">Prozesamenduaren faseak</span><span class="tag auto">Auto-zuzenketa</span></div>
+  <div class="ex-body">
+   <p>Zein fasetan gertatzen da ekintza bakoitza?</p>
+   <div class="qrow"><span>Bezero baten eskaera jaso</span><select data-opts="@phase" data-answer="Sarrera"></select></div>
+   <div class="qrow"><span>Fakturak dataren arabera ordenatu</span><select data-opts="@phase" data-answer="Prozesua"></select></div>
+   <div class="qrow"><span>Hileko salmenten grafikoa zuzendaritzari bidali</span><select data-opts="@phase" data-answer="Irteera"></select></div>
+   <div class="qrow"><span>Ordaindu gabeko fakturak iragazi</span><select data-opts="@phase" data-answer="Prozesua"></select></div>
+   <div class="qrow"><span>Hornitzaile baten albaranaren datuak sartu</span><select data-opts="@phase" data-answer="Sarrera"></select></div>
+   <div class="qrow"><span>Hiruhileko txostena inprimatu</span><select data-opts="@phase" data-answer="Irteera"></select></div>
+   <div class="qrow"><span>Faktura bakoitzaren BEZa kalkulatu</span><select data-opts="@phase" data-answer="Prozesua"></select></div>
+   <div class="qrow"><span>Langileen fitxaketa-orduak jaso</span><select data-opts="@phase" data-answer="Sarrera"></select></div>
+  </div>
+ </div>
+
+ <div class="ex" id="ex3">
+  <div class="ex-head"><span class="ex-num">3. ariketa</span><span class="ex-title">Datuak informazio bihurtzea</span><span class="tag auto">Auto-zuzenketa</span><span class="tag xls">Excel</span></div>
+  <div class="ex-body">
+   <div class="tblw"><table class="compact"><thead><tr><th>Eguna</th><th>Salmentak (€)</th></tr></thead><tbody>
+    <tr><td>Astelehena</td><td>450</td></tr><tr><td>Asteartea</td><td>780</td></tr><tr><td>Asteazkena</td><td>320</td></tr><tr><td>Osteguna</td><td>950</td></tr><tr><td>Ostirala</td><td>1250</td></tr></tbody></table></div>
+   <p><b>A.</b> Kopiatu taula Excelen eta kalkulatu formulekin. Idatzi emaitzak:</p>
+   <div class="qrow"><span>Asteko salmenta guztira (€)</span><input class="in short" data-answer="3750|3.750"></div>
+   <div class="qrow"><span>Eguneko batezbestekoa (€)</span><input class="in short" data-answer="750"></div>
+   <div class="qrow"><span>Salmentarik handiena izan duen eguna</span><input class="in short" data-answer="Ostirala"></div>
+   <div class="qrow"><span>Salmentarik txikiena izan duen eguna</span><input class="in short" data-answer="Asteazkena"></div>
+   <div class="qrow"><span>500 € baino gehiago saldu den egun kopurua</span><input class="in short" data-answer="3"></div>
+   <div class="co tip"><span class="co-t">Laguntza</span><p>Gaztelaniazko Excelen: <code>=SUMA(B2:B6)</code>, <code>=PROMEDIO(B2:B6)</code>, <code>=MAX(B2:B6)</code>, <code>=MIN(B2:B6)</code>, <code>=CONTAR.SI(B2:B6;"&gt;500")</code>.</p></div>
+   <p><b>B.</b> Egin zutabe-grafiko bat eta idatzi hiru ondorio (adibidez: zein egunetan saltzen den gehien eta zer egin daitekeen horrekin).</p>
+   <textarea></textarea>
+  </div>
+ </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="sec" id="s2">
+ <div class="sec-head"><span class="sec-n">2</span><h2>Informazioaren kudeaketa enpresan</h2></div>
+ <h3>2.1. Informazioa, enpresaren baliabide bat</h3>
+ <p>Enpresek baliabide ekonomikoak, materialak, teknologikoak eta giza baliabideak dituzte. Horiez gain, <b>informazioa</b> ere funtsezko baliabidea da: bezeroak hobeto ezagutzeko, gastuak eta stocka kontrolatzeko, fakturak kudeatzeko eta etorkizuneko erabakiak hartzeko balio du.</p>
+ <h3>2.2. Zer informazio kudeatzen dute enpresek?</h3>
+ <p>Sail bakoitzak bere informazioa erabiltzen du, baina askotan sailen artean partekatu behar da. Horregatik, informazioak <b>eguneratuta</b> eta <b>eskuragarri</b> egon behar du.</p>
+ <figure class="fig"><img src="img/1-04_depts.svg" alt="Enpresako sailak eta bakoitzak kudeatzen duen informazioa. Guztiek informazio-iturri bera erabili beharko lukete." width="900" height="400" loading="lazy"><figcaption><b>1.4 irudia.</b> Enpresako sailak eta bakoitzak kudeatzen duen informazioa. Guztiek informazio-iturri bera erabili beharko lukete.</figcaption></figure>
+
+ <h3>2.3. Informazioa gaizki kudeatzearen ondorioak</h3>
+ <p>Sail bakoitzak bere Excel fitxategia badu, laster agertzen dira arazoak. Begiratu zer gertatzen den bezero beraren telefonoa hiru fitxategitan gordetzen denean:</p>
+ <figure class="fig"><img src="img/1-05_redund.svg" alt="Fitxategi bakoitzean telefono desberdina: zein da zuzena? Datu-base batean datua behin bakarrik gordetzen da." width="900" height="345" loading="lazy"><figcaption><b>1.5 irudia.</b> Fitxategi bakoitzean telefono desberdina: zein da zuzena? Datu-base batean datua behin bakarrik gordetzen da.</figcaption></figure>
+ <div class="tblw"><table><thead><tr><th>Arazoa</th><th>Zer da?</th><th>Adibidea</th></tr></thead><tbody>
+  <tr><td><b>Erredundantzia</b></td><td>Informazio bera alferrik hainbat aldiz gordetzea</td><td>Bezero bera hiru fitxategitan</td></tr>
+  <tr><td><b>Inkoherentzia</b></td><td>Datu berak balio desberdinak izatea</td><td>Hiru telefono desberdin</td></tr>
+  <tr><td><b>Informazio-galera</b></td><td>Fitxategi bat ezabatzea edo hondatzea</td><td>Disko gogorra matxuratu da</td></tr>
+  <tr><td><b>Eguneratze-arazoa</b></td><td>Aldaketa leku batean bakarrik egitea</td><td>Helbide berria fitxategi batean bakarrik</td></tr>
+  <tr><td><b>Sarbide-arazoa</b></td><td>Behar den informazioa ez aurkitzea</td><td>Iazko faktura non dago?</td></tr>
+  <tr><td><b>Segurtasun-arazoa</b></td><td>Baimenik gabeko sarbidea</td><td>Edonork ikus ditzake nominak</td></tr>
+ </tbody></table></div>
+ <div class="co tip"><span class="co-t">Gogoratu</span><p>Datu-baseek arazo horiek <b>murrizten</b> dituzte: datua behin gordetzen da, denek iturri bera erabiltzen dute eta sarbidea kontrolatzen da.</p></div>
+
+ <div class="ex" id="ex4">
+  <div class="ex-head"><span class="ex-num">4. ariketa</span><span class="ex-title">Nori dagokio informazio hau?</span><span class="tag auto">Auto-zuzenketa</span></div>
+  <div class="ex-body">
+   <p>Aukeratu informazio bakoitza nagusiki kudeatzen duen saila.</p>
+   <div class="qrow"><span>Langile baten lan-kontratua</span><select data-opts="@depts" data-answer="Giza baliabideak"></select></div>
+   <div class="qrow"><span>Biltegian dauden 45 inprimagailuak</span><select data-opts="@depts" data-answer="Biltegia"></select></div>
+   <div class="qrow"><span>Hornitzaile baten prezio-zerrenda</span><select data-opts="@depts" data-answer="Erosketak"></select></div>
+   <div class="qrow"><span>Bezero baten eskaera berria</span><select data-opts="@depts" data-answer="Merkataritza"></select></div>
+   <div class="qrow"><span>Ordaindu gabeko faktura bat</span><select data-opts="@depts" data-answer="Administrazioa"></select></div>
+   <div class="qrow"><span>Hileko gastuen idazpenak</span><select data-opts="@depts" data-answer="Kontabilitatea"></select></div>
+   <div class="qrow"><span>Urteko emaitzen adierazleak</span><select data-opts="@depts" data-answer="Zuzendaritza"></select></div>
+  </div>
+ </div>
+
+ <div class="ex" id="ex5">
+  <div class="ex-head"><span class="ex-num">5. ariketa</span><span class="ex-title">Arazoak identifikatzea</span><span class="tag auto">Auto-zuzenketa</span><span class="tag open">Idatzizkoa</span></div>
+  <div class="ex-body">
+   <p>Identifikatu arazo mota eta, ondoren, proposatu konponbide bat egoera bakoitzerako.</p>
+   <div class="qrow"><span>a) Bezero bera hiru aldiz agertzen da bezeroen zerrendan.</span><select data-opts="@probs" data-answer="Erredundantzia"></select></div>
+   <div class="qrow"><span>b) Faktura bat 250 €-koa da fitxategi batean eta 350 €-koa bestean.</span><select data-opts="@probs" data-answer="Inkoherentzia"></select></div>
+   <div class="qrow"><span>c) Hornitzaileen fitxategia nahi gabe ezabatu da.</span><select data-opts="@probs" data-answer="Informazio-galera"></select></div>
+   <div class="qrow"><span>d) Praktiketako ikasle batek langile guztien nominak ikus ditzake.</span><select data-opts="@probs" data-answer="Segurtasun-arazoa"></select></div>
+   <div class="qrow"><span>e) Bezero batek helbidea aldatu zuen, baina fakturak helbide zaharrera bidaltzen dira.</span><select data-opts="@probs" data-answer="Eguneratze-arazoa"></select></div>
+   <div class="qrow"><span>f) Duela sei hilabeteko faktura bat ezin da aurkitu.</span><select data-opts="@probs" data-answer="Sarbide-arazoa"></select></div>
+   <p>Konponbideak (a–f):</p>
+   <textarea></textarea>
+   <details class="sol"><summary>Konponbide-proposamena</summary>
+    <p>a) Bezero bakoitza behin gorde eta identifikatzaile bakarra eman. b) Datua leku bakarrean gorde. c) Segurtasun-kopiak aldizka egin. d) Erabiltzaileen baimenak mugatu. e) Helbidea bezeroen taulan bakarrik eguneratu. f) Informazioa datu-base batean antolatu, bilaketak errazteko.</p>
+   </details>
+  </div>
+ </div>
+
+ <div class="ex" id="ex6">
+  <div class="ex-head"><span class="ex-num">6. ariketa</span><span class="ex-title">Enpresako sailak</span><span class="tag open">Idatzizkoa</span><span class="tag team">Bikoteka</span></div>
+  <div class="ex-body">
+   <p>Aukeratu 2.2 ataleko sei sail eta idatzi bakoitzak gordetzen dituen <b>bost datu mota</b>. Adibidez, Biltegia: produktuaren kodea, izena, kokapena, unitateak, azken sarreraren data.</p>
+   <textarea style="min-height:140px"></textarea>
+  </div>
+ </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="sec" id="s3">
+ <div class="sec-head"><span class="sec-n">3</span><h2>Zer da datu-base bat?</h2></div>
+ <h3>3.1. Definizioa</h3>
+ <div class="co def"><span class="co-t">Definizioa</span>
+  <p><span class="term">Datu-basea</span> <span class="es">(base de datos)</span> elkarren artean lotuta egon daitezkeen datuen multzo antolatua da, informazioa eraginkortasunez gorde, kontsultatu, aldatu eta kudeatzeko.</p>
+ </div>
+ <p>Artxibategi fisiko batean fakturak, kontratuak eta beste dokumentuak karpetetan sailkatzen ditugu. Datu-base batean, berriz, informazioa egitura digitaletan (tauletan) antolatzen dugu, bilaketak eta eragiketak errazteko.</p>
+ <figure class="fig"><img src="img/1-06_archive.svg" alt="Artxibategi fisikotik datu-basera: karpetak taula bihurtzen dira." width="900" height="285" loading="lazy"><figcaption><b>1.6 irudia.</b> Artxibategi fisikotik datu-basera: karpetak taula bihurtzen dira.</figcaption></figure>
+ <h3>3.2. Datu-baseen ezaugarriak</h3>
+ <div class="grid2">
+  <div class="card"><h5>Egituratua</h5><p>Informazioa modu ordenatuan gordetzen da.</p></div>
+  <div class="card"><h5>Azkarra</h5><p>Datuak azkar bilatu, gehitu, aldatu eta ezabatu daitezke.</p></div>
+  <div class="card"><h5>Erlazionatua</h5><p>Datuen artean loturak ezar daitezke (bezeroa ↔ fakturak).</p></div>
+  <div class="card"><h5>Partekatua eta segurua</h5><p>Erabiltzaile askok erabil dezakete, baimenekin eta segurtasun-kopiekin.</p></div>
+ </div>
+ <h3>3.3. Datu-base motak</h3>
+ <figure class="fig"><img src="img/1-07_types.svg" alt="Datu-base mota nagusiak. Modulu honetan datu-base erlazionalak landuko ditugu." width="900" height="262" loading="lazy"><figcaption><b>1.7 irudia.</b> Datu-base mota nagusiak. Modulu honetan datu-base erlazionalak landuko ditugu.</figcaption></figure>
+
+ <h3>3.4. Datu-base erlazionalak</h3>
+ <p>Datu-base erlazional batean informazioa hainbat taulatan antolatzen da, eta taulak <b>identifikatzaileen</b> bidez lotzen dira. Bezeroaren datuak behin gordetzen dira; fakturetan haren IDa bakarrik idazten da.</p>
+ <figure class="fig"><img src="img/1-08_rel.svg" alt="BEZEROAK eta FAKTURAK lotuta. Kolore bakoitzak bezero bat adierazten du: 101 eta 103 fakturak Argi SLrenak dira." width="900" height="305" loading="lazy"><figcaption><b>1.8 irudia.</b> BEZEROAK eta FAKTURAK lotuta. Kolore bakoitzak bezero bat adierazten du: 101 eta 103 fakturak Argi SLrenak dira.</figcaption></figure>
+ <div class="co warn"><span class="co-t">Kontuz</span><p>Argi SLren egungo hiria aldatzeko, BEZEROAK taulan aldaketa <b>bakarra</b> egin behar da. Hala ere, faktura historikoek jaulkitze-uneko helbide fiskala gorde behar izan dezakete; hori 2. gaian landuko dugu.</p></div>
+
+ <div class="ex" id="ex7">
+  <div class="ex-head"><span class="ex-num">7. ariketa</span><span class="ex-title">Zein datu-base mota?</span><span class="tag auto">Auto-zuzenketa</span></div>
+  <div class="ex-body">
+   <fieldset class="mc"><legend>a) Bezeroak, fakturak eta produktuak, elkarrekin lotutako tauletan.</legend>
+    <label><input type="radio" data-c> Erlazionala</label><label><input type="radio"> Grafoak</label><label><input type="radio"> Gako-balioa</label>
+    <p class="why">Taulak eta haien arteko loturak: datu-base erlazionala (MySQL).</p></fieldset>
+   <fieldset class="mc"><legend>b) Sare sozial bateko erabiltzaileen arteko loturak (nork nor jarraitzen duen).</legend>
+    <label><input type="radio"> Dokumentuak</label><label><input type="radio" data-c> Grafoak</label><label><input type="radio"> Erlazionala</label>
+    <p class="why">Garrantzitsuena elementuen arteko loturak dira: grafoetan oinarritutako datu-basea (Neo4j).</p></fieldset>
+   <fieldset class="mc"><legend>c) Online denda bateko saskia: gakoa = saioaren kodea, balioa = saskiaren edukia.</legend>
+    <label><input type="radio"> Erlazionala</label><label><input type="radio"> Dokumentuak</label><label><input type="radio" data-c> Gako-balioa</label>
+    <p class="why">Gako bati balio bat lotzen zaio, oso azkar irakurtzeko: gako-balio motakoa (Redis).</p></fieldset>
+   <fieldset class="mc"><legend>d) Produktu bakoitzak ezaugarri desberdinak dituen katalogoa (fitxa malguak).</legend>
+    <label><input type="radio" data-c> Dokumentuak</label><label><input type="radio"> Gako-balioa</label><label><input type="radio"> Grafoak</label>
+    <p class="why">Fitxa bakoitzak egitura desberdina izan dezake: dokumentuetan oinarritutakoa (MongoDB).</p></fieldset>
+  </div>
+ </div>
+
+ <div class="ex" id="ex8">
+  <div class="ex-head"><span class="ex-num">8. ariketa</span><span class="ex-title">Erlazio bat irakurtzen</span><span class="tag auto">Auto-zuzenketa</span></div>
+  <div class="ex-body">
+   <p>Erabili 3.4 ataleko BEZEROAK eta FAKTURAK taulak (irudia).</p>
+   <div class="qrow"><span>a) Zein bezerorena da 103 faktura?</span><input class="in" data-answer="Argi SL|Argi"></div>
+   <div class="qrow"><span>b) Zenbat faktura ditu Argi SLk?</span><input class="in short" data-answer="2"></div>
+   <div class="qrow"><span>c) Zenbat fakturatu zaio guztira Argi SLri (€)?</span><input class="in short" data-answer="430"></div>
+   <div class="qrow"><span>d) Zein hiritakoa da 104 fakturaren bezeroa?</span><input class="in" data-answer="Donostia"></div>
+   <div class="qrow"><span>e) Mendi SL Gasteiztik Iruñera joaten bada, zenbat errenkada aldatu behar dira?</span><input class="in short" data-answer="1|bat"></div>
+  </div>
+ </div>
+
+ <div class="ex" id="ex9">
+  <div class="ex-head"><span class="ex-num">9. ariketa</span><span class="ex-title">Datu-baseak eguneroko bizitzan</span><span class="tag open">Idatzizkoa</span></div>
+  <div class="ex-body">
+   <p>Idatzi gutxienez hiru informazio mota erakunde bakoitzeko: bankua, ospitalea, ikastetxea, supermerkatua, hotela, aire-konpainia, liburutegia eta online denda.</p>
+   <textarea style="min-height:140px"></textarea>
+   <details class="sol"><summary>Adibide-erantzuna (bi erakunde)</summary>
+    <p><b>Bankua:</b> bezeroak, kontuak, mugimenduak, txartelak, maileguak. <b>Liburutegia:</b> bazkideak, liburuak, maileguak, itzulketa-datak, isunak.</p>
+   </details>
+  </div>
+ </div>
+
+ <div class="ex" id="ex10">
+  <div class="ex-head"><span class="ex-num">10. ariketa</span><span class="ex-title">Taulak identifikatzea</span><span class="tag open">Idatzizkoa</span></div>
+  <div class="ex-body">
+   <p>Proposatu bost taula <b>gimnasio</b> baterako eta azaldu zer gordeko zenukeen bakoitzean. Errepikatu gauza bera <b>bidaia-agentzia</b> batekin eta <b>arropa-denda</b> batekin.</p>
+   <textarea style="min-height:140px"></textarea>
+   <details class="sol"><summary>Adibide-erantzuna (gimnasioa)</summary>
+    <p>BAZKIDEAK (izena, telefonoa, alta-data) · LANGILEAK (izena, lanpostua, ordutegia) · JARDUERAK (izena, eguna, ordua, gela) · KUOTAK (mota, prezioa, iraupena) · ORDAINKETAK (bazkidea, data, zenbatekoa).</p>
+   </details>
+  </div>
+ </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="sec" id="s4">
+ <div class="sec-head"><span class="sec-n">4</span><h2>Datu-baseak kudeatzeko sistemak</h2></div>
+ <h3>4.1. Zer da DBKS bat?</h3>
+ <div class="co def"><span class="co-t">Definizioa</span>
+  <p><span class="term">Datu-baseak kudeatzeko sistema</span> (DBKS; <span class="es">SGBD</span> gaztelaniaz; <span class="es">DBMS</span> ingelesez) datu-baseak sortzeko, kudeatzeko eta erabiltzeko <b>softwarea</b> da. Ez da datu-basea bera: datu-basea gordetako datuen multzoa da.</p>
+ </div>
+ <p>Erabiltzaileak aplikazio baten bidez eskaera bat egiten du, DBKSak prozesatzen du eta emaitza itzultzen du. Adibidez, administrari batek ordaindu gabeko fakturak eska ditzake:</p>
+ <figure class="fig"><img src="img/1-09_dbms.svg" alt="Eskaera baten bidea: erabiltzailea → Workbench → MySQL Server → datu-basea, eta emaitza atzera." width="900" height="292" loading="lazy"><figcaption><b>1.9 irudia.</b> Eskaera baten bidea: erabiltzailea → Workbench → MySQL Server → datu-basea, eta emaitza atzera.</figcaption></figure>
+ <h3>4.2. DBKS baten funtzioak</h3>
+ <div class="tblw"><table><thead><tr><th>Funtzioa</th><th>Adibidea</th></tr></thead><tbody>
+  <tr><td>Sortu</td><td>Enpresaren datu-basea sortu</td></tr><tr><td>Gehitu</td><td>Bezero berri bat erregistratu</td></tr>
+  <tr><td>Kontsultatu</td><td>Ordaindu gabeko fakturak ikusi</td></tr><tr><td>Aldatu</td><td>Bezero baten telefonoa eguneratu</td></tr>
+  <tr><td>Ezabatu</td><td>Oker sortutako erregistro bat kendu</td></tr><tr><td>Baimenak kudeatu</td><td>Nork zer ikus dezakeen kontrolatu</td></tr>
+  <tr><td>Kopiak egin</td><td>Datuak galduz gero berreskuratu</td></tr><tr><td>Osotasuna zaindu</td><td>Baliogabeko datuak saihestu</td></tr></tbody></table></div>
+ <h3>4.3. Programa ezagunenak</h3>
+ <div class="grid2">
+  <div class="card"><h5>MySQL</h5><p>Web-aplikazioetan eta enpresetan oso erabilia den DBKS erlazionala. <b>Hau erabiliko dugu.</b></p></div>
+  <div class="card"><h5>PostgreSQL</h5><p>Kode irekiko beste DBKS erlazional bat, oso sendoa.</p></div>
+  <div class="card"><h5>Microsoft Access</h5><p>Mahaigaineko datu-base aplikazioa: taulak, kontsultak, formularioak eta txostenak.</p></div>
+  <div class="card"><h5>LibreOffice Base</h5><p>Datu-baseekin lan egiteko doako aplikazioa.</p></div>
+ </div>
+ <h3>4.4. MySQL Server, Workbench eta SQL</h3>
+ <div class="tblw"><table><thead><tr><th>Osagaia</th><th>Zer da?</th></tr></thead><tbody>
+  <tr><td><b>MySQL Server</b></td><td>DBKSa: datuak gordetzen ditu eta kontsultak prozesatzen ditu.</td></tr>
+  <tr><td><b>MySQL Workbench</b></td><td>Zerbitzariarekin lan egiteko interfaze grafikoa: taulak sortu, datuak ikusi, erlazioak diseinatu, SQL exekutatu.</td></tr>
+  <tr><td><b>SQL</b></td><td><i>Structured Query Language</i>: datu-base erlazionalekin komunikatzeko lengoaia.</td></tr></tbody></table></div>
+ <pre class="sql"><span class="k">SELECT</span> * <span class="k">FROM</span> bezeroak;   -- bezero guztien informazioa erakutsi</pre>
+ <div class="co tip"><span class="co-t">Lasai</span><p>Oraindik ez da sintaxia buruz ikasi behar. SQL 4. astean landuko dugu.</p></div>
+
+ <div class="ex" id="ex11">
+  <div class="ex-head"><span class="ex-num">11. ariketa</span><span class="ex-title">Kontzeptuak lotzea</span><span class="tag auto">Auto-zuzenketa</span></div>
+  <div class="ex-body">
+   <div class="qrow"><span><b>MySQL Server</b></span><select data-opts="Lengoaia|Datuen multzo antolatua|DBKS erlazionala|Interfaze grafikoa|Mahaigaineko datu-base aplikazioa" data-answer="DBKS erlazionala"></select></div>
+   <div class="qrow"><span><b>SQL</b></span><select data-opts="Lengoaia|Datuen multzo antolatua|DBKS erlazionala|Interfaze grafikoa|Mahaigaineko datu-base aplikazioa" data-answer="Lengoaia"></select></div>
+   <div class="qrow"><span><b>MySQL Workbench</b></span><select data-opts="Lengoaia|Datuen multzo antolatua|DBKS erlazionala|Interfaze grafikoa|Mahaigaineko datu-base aplikazioa" data-answer="Interfaze grafikoa"></select></div>
+   <div class="qrow"><span><b>Datu-basea</b></span><select data-opts="Lengoaia|Datuen multzo antolatua|DBKS erlazionala|Interfaze grafikoa|Mahaigaineko datu-base aplikazioa" data-answer="Datuen multzo antolatua"></select></div>
+   <div class="qrow"><span><b>Microsoft Access</b></span><select data-opts="Lengoaia|Datuen multzo antolatua|DBKS erlazionala|Interfaze grafikoa|Mahaigaineko datu-base aplikazioa" data-answer="Mahaigaineko datu-base aplikazioa"></select></div>
+  </div>
+ </div>
+
+ <div class="ex" id="ex12">
+  <div class="ex-head"><span class="ex-num">12. ariketa</span><span class="ex-title">Administrazio-eragiketak</span><span class="tag auto">Auto-zuzenketa</span></div>
+  <div class="ex-body">
+   <p>Zein eragiketa da bakoitza: gehitu, kontsultatu, aldatu ala ezabatu?</p>
+   <div class="qrow"><span>Bezero berri bat erregistratu</span><select data-opts="@ops" data-answer="Gehitu"></select></div>
+   <div class="qrow"><span>Bezero baten telefonoa aldatu</span><select data-opts="@ops" data-answer="Aldatu"></select></div>
+   <div class="qrow"><span>Urtarrileko fakturak ikusi</span><select data-opts="@ops" data-answer="Kontsultatu"></select></div>
+   <div class="qrow"><span>Oker sortutako produktu bat kendu</span><select data-opts="@ops" data-answer="Ezabatu"></select></div>
+   <div class="qrow"><span>Hornitzaile baten helbidea eguneratu</span><select data-opts="@ops" data-answer="Aldatu"></select></div>
+   <div class="qrow"><span>Ordaindu gabeko fakturak bilatu</span><select data-opts="@ops" data-answer="Kontsultatu"></select></div>
+   <div class="qrow"><span>Produktu berri bat katalogoan sartu</span><select data-opts="@ops" data-answer="Gehitu"></select></div>
+   <div class="qrow"><span>Bilboko bezeroen zerrenda atera</span><select data-opts="@ops" data-answer="Kontsultatu"></select></div>
+  </div>
+ </div>
+
+ <div class="ex" id="ex13">
+  <div class="ex-head"><span class="ex-num">13. ariketa</span><span class="ex-title">SQLri lehen begirada</span><span class="tag auto">Auto-zuzenketa</span></div>
+  <div class="ex-body">
+   <p>SQLk ingelesezko hitzak erabiltzen ditu. Asmatu zein eragiketa egiten duen agindu bakoitzak (4. astean sakonduko dugu).</p>
+   <div class="qrow"><code>SELECT * FROM bezeroak;</code><select data-opts="@ops" data-answer="Kontsultatu"></select></div>
+   <div class="qrow"><code>INSERT INTO bezeroak VALUES (4, 'Haize SL', 'Getxo');</code><select data-opts="@ops" data-answer="Gehitu"></select></div>
+   <div class="qrow"><code>UPDATE bezeroak SET hiria = 'Iruñea' WHERE id = 2;</code><select data-opts="@ops" data-answer="Aldatu"></select></div>
+   <div class="qrow"><code>DELETE FROM produktuak WHERE id = 7;</code><select data-opts="@ops" data-answer="Ezabatu"></select></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="sec" id="s5">
+ <div class="sec-head"><span class="sec-n">5</span><h2>Excel eta MySQL</h2></div>
+ <h3>5.1. Excel datu-base bat al da?</h3>
+ <p>Excel <b>kalkulu-orriak</b> sortzeko aplikazioa da: informazioa tauletan antolatu, kalkuluak egin, grafikoak sortu eta datuak aztertzeko. Datu-zerrendak kudea ditzake, baina <b>ez da</b> MySQL bezalako datu-base erlazionalak kudeatzeko sistema bat.</p>
+ <div class="tblw"><table><thead><tr><th>Ezaugarria</th><th>Excel</th><th>MySQL</th></tr></thead><tbody>
+  <tr><td>Helburua</td><td>Kalkuluak eta analisia</td><td>Datuen kudeaketa</td></tr>
+  <tr><td>Egitura</td><td>Gelaxkak eta orriak</td><td>Taulak eta erlazioak</td></tr>
+  <tr><td>Datu motak</td><td>Malguak (gelaxka bakoitzean edozer)</td><td>Eremu bakoitzean definituta</td></tr>
+  <tr><td>Erabiltzaile anitz</td><td>Partekatutako fitxategiak</td><td>Horretarako diseinatua</td></tr>
+  <tr><td>Balidazioa</td><td>Balidazio-arauak</td><td>Datu motak eta murriztapenak</td></tr>
+  <tr><td>Kontsultak</td><td>Iragazkiak, Power Query</td><td>SQL</td></tr>
+  <tr><td>Grafikoak</td><td>Bai</td><td>Ez zuzenean</td></tr>
+  <tr><td>Baimenak</td><td>Fitxategi osoarenak</td><td>Pribilegio zehatzak</td></tr>
+  <tr><td>Bolumena</td><td>Mugatuagoa</td><td>Milioika erregistro</td></tr></tbody></table></div>
+ <h3>5.2. Informazio bikoiztua</h3>
+ <p>Excelen ohikoa da dena taula bakarrean idaztea. Argi SLren telefonoa aldatzen bada, <b>hiru</b> errenkada eguneratu beharko lirateke; bat ahazten bada, kontraesana sortzen da. Bezeroak eta fakturak bereiziz, telefonoa behin bakarrik gordetzen da:</p>
+ <figure class="fig"><img src="img/1-10_split.svg" alt="Taula bakarra (ezkerrean) eta bi taula lotuak (eskuinean). Argi SLren datuak orain behin bakarrik daude." width="900" height="335" loading="lazy"><figcaption><b>1.10 irudia.</b> Taula bakarra (ezkerrean) eta bi taula lotuak (eskuinean). Argi SLren datuak orain behin bakarrik daude.</figcaption></figure>
+ <h3>5.3. Tresna osagarriak</h3>
+ <p>Ez da bata ala bestea aukeratu behar: enpresetan biak batera erabiltzen dira.</p>
+ <figure class="fig"><img src="img/1-11_flow3.svg" alt="Lan-fluxu ohikoa: MySQLn gorde, Excelen aztertu eta Word edo PowerPointekin aurkeztu." width="900" height="140" loading="lazy"><figcaption><b>1.11 irudia.</b> Lan-fluxu ohikoa: MySQLn gorde, Excelen aztertu eta Word edo PowerPointekin aurkeztu.</figcaption></figure>
+
+ <div class="ex" id="ex14">
+  <div class="ex-head"><span class="ex-num">14. ariketa</span><span class="ex-title">Excel ala MySQL?</span><span class="tag auto">Auto-zuzenketa</span></div>
+  <div class="ex-body">
+   <p>Zein tresna da egokiena egoera bakoitzerako?</p>
+   <div class="sorter">
+    <div class="pool">
+     <span class="chip" data-cat="x">Familiako aurrekontua</span><span class="chip" data-cat="m">100.000 bezero kudeatu</span>
+     <span class="chip" data-cat="x">Salmenten grafikoa</span><span class="chip" data-cat="m">Hotel-kate baten erreserbak</span>
+     <span class="chip" data-cat="x">Mailegu baten kuotak kalkulatu</span><span class="chip" data-cat="m">Ospitaleko pazienteen historia</span>
+     <span class="chip" data-cat="x">Hileko gastuen grafikoa</span><span class="chip" data-cat="m">Online denda baten eskaerak</span>
+     <span class="chip" data-cat="x">Urteko salmentak aztertu</span><span class="chip" data-cat="m">Fakturak eta bezeroak lotu</span>
+    </div>
+    <div class="buckets">
+     <div class="bucket" data-cat="x"><h5>Excel</h5></div>
+     <div class="bucket" data-cat="m"><h5>MySQL</h5></div>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <div class="ex" id="ex15">
+  <div class="ex-head"><span class="ex-num">15. ariketa</span><span class="ex-title">Informazio errepikatua</span><span class="tag auto">Auto-zuzenketa</span><span class="tag xls">Excel</span></div>
+  <div class="ex-body">
+   <div class="tblw"><table><thead><tr><th>Eskaera</th><th>Bezeroa</th><th>Hiria</th><th>Produktua</th><th>Prezioa</th></tr></thead><tbody>
+    <tr><td>E001</td><td>Ane</td><td>Bilbo</td><td>Teklatua</td><td>25</td></tr><tr><td>E002</td><td>Mikel</td><td>Gasteiz</td><td>Monitorea</td><td>150</td></tr>
+    <tr><td>E003</td><td>Ane</td><td>Bilbo</td><td>Sagua</td><td>15</td></tr><tr><td>E004</td><td>Leire</td><td>Donostia</td><td>Teklatua</td><td>25</td></tr>
+    <tr><td>E005</td><td>Mikel</td><td>Gasteiz</td><td>Sagua</td><td>15</td></tr><tr><td>E006</td><td>Ane</td><td>Bilbo</td><td>Monitorea</td><td>150</td></tr></tbody></table></div>
+   <p><b>A.</b> Aztertu taula:</p>
+   <div class="qrow"><span>Zenbat bezero desberdin daude?</span><input class="in short" data-answer="3"></div>
+   <div class="qrow"><span>Zenbat produktu desberdin daude?</span><input class="in short" data-answer="3"></div>
+   <div class="qrow"><span>Zenbat aldiz idatzi da “Bilbo”?</span><input class="in short" data-answer="3"></div>
+   <div class="qrow"><span>Monitorearen prezioa 160 € bihurtzen bada, zenbat gelaxka aldatu beharko lirateke?</span><input class="in short" data-answer="2"></div>
+   <p><b>B.</b> Excelen, banatu informazioa hiru orritan: <b>BEZEROAK</b>, <b>PRODUKTUAK</b> eta <b>ESKAERAK</b>. Eskaeretan, idatzi bezeroaren eta produktuaren IDa bakarrik.</p>
+   <details class="sol"><summary>Soluzioa (B atala)</summary>
+    <div class="grid2">
+     <div><b>BEZEROAK</b><table><tr><th>ID</th><th>Izena</th><th>Hiria</th></tr><tr><td>1</td><td>Ane</td><td>Bilbo</td></tr><tr><td>2</td><td>Mikel</td><td>Gasteiz</td></tr><tr><td>3</td><td>Leire</td><td>Donostia</td></tr></table></div>
+     <div><b>PRODUKTUAK</b><table><tr><th>ID</th><th>Izena</th><th>Prezioa</th></tr><tr><td>1</td><td>Teklatua</td><td>25</td></tr><tr><td>2</td><td>Monitorea</td><td>150</td></tr><tr><td>3</td><td>Sagua</td><td>15</td></tr></table></div>
+     <div><b>ESKAERAK</b><table><tr><th>ID</th><th>Bezero ID</th><th>Produktu ID</th></tr><tr><td>E001</td><td>1</td><td>1</td></tr><tr><td>E002</td><td>2</td><td>2</td></tr><tr><td>E003</td><td>1</td><td>3</td></tr><tr><td>E004</td><td>3</td><td>1</td></tr><tr><td>E005</td><td>2</td><td>3</td></tr><tr><td>E006</td><td>1</td><td>2</td></tr></table></div>
+    </div>
+   </details>
+  </div>
+ </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="sec" id="s6">
+ <div class="sec-head"><span class="sec-n">6</span><h2>Datu-base baten egitura</h2></div>
+ <p class="lead">Datu-base erlazional bat tauletan antolatzen da. Lau kontzeptu ondo bereizi behar dira:</p>
+ <div class="grid2">
+  <div class="card"><h5>Taula <span class="es">(tabla)</span></h5><p>Informazio mota jakin bat gordetzeko egitura, errenkadaz eta zutabez osatua. Adib.: BEZEROAK.</p></div>
+  <div class="card"><h5>Eremua <span class="es">(campo)</span></h5><p>Taulako <b>zutabe</b> bat: ezaugarri edo atributu bat. Izena eta datu mota ditu. Adib.: Hiria.</p></div>
+  <div class="card"><h5>Erregistroa <span class="es">(registro)</span></h5><p>Taulako <b>errenkada</b> bat: elementu bati buruzko informazio guztia. Adib.: Mikelen datuak.</p></div>
+  <div class="card"><h5>Balioa <span class="es">(valor)</span></h5><p>Erregistro jakin bateko eremu batean gordetako datua. Adib.: Gasteiz.</p></div>
+ </div>
+ <figure class="fig"><img src="img/1-12_anat.svg" alt="BEZEROAK taularen osagaiak: “Izena” eremua (urdina), Mikelen erregistroa (berdea) eta “Gasteiz” balioa (horia)." width="860" height="290" loading="lazy"><figcaption><b>1.12 irudia.</b> BEZEROAK taularen osagaiak: “Izena” eremua (urdina), Mikelen erregistroa (berdea) eta “Gasteiz” balioa (horia).</figcaption></figure>
+
+ <div class="lab">
+  <h4>Laborategia · Taularen elementuak</h4>
+  <p>Sakatu botoi bat eta ikusi zer nabarmentzen den taulan.</p>
+  <div class="btns"><button class="btn small" onclick="markLab('field')">Eremua</button><button class="btn small" onclick="markLab('record')">Erregistroa</button><button class="btn small" onclick="markLab('value')">Balioa</button><button class="btn small" onclick="markLab('pk')">Gako primarioa</button></div>
+  <div class="tblw"><table id="demo"><tr><th>ID</th><th>Produktua</th><th>Prezioa</th><th>Stocka</th></tr><tr><td>1</td><td>Teklatua</td><td>25 €</td><td>15</td></tr><tr><td>2</td><td>Sagua</td><td>15 €</td><td>30</td></tr><tr><td>3</td><td>Monitorea</td><td>150 €</td><td>8</td></tr></table></div>
+  <p id="explain"></p>
+ </div>
+
+ <h3>6.1. Identifikatzailea eta gako primarioa</h3>
+ <div class="co def"><span class="co-t">Definizioa</span>
+  <p><span class="term">Gako primarioa</span> <span class="es">(clave primaria)</span> erregistro bakoitza modu bakarrean identifikatzen duen eremua (edo eremu multzoa) da. Ezin da errepikatu eta ezin da hutsik geratu.</p>
+ </div>
+ <p>Bi pertsonak izen bera izan dezakete; horregatik izena ez da identifikatzaile ona. Normalean zenbaki bat (IDa) edo kode bakarra erabiltzen da.</p>
+ <figure class="fig"><img src="img/1-13_pk.svg" alt="Bi bezero izen berarekin: gako primarioari esker ez dago nahasmenik." width="900" height="200" loading="lazy"><figcaption><b>1.13 irudia.</b> Bi bezero izen berarekin: gako primarioari esker ez dago nahasmenik.</figcaption></figure>
+
+ <div class="ex" id="ex16">
+  <div class="ex-head"><span class="ex-num">16. ariketa</span><span class="ex-title">Taula bat aztertzea</span><span class="tag auto">Auto-zuzenketa</span></div>
+  <div class="ex-body">
+   <div class="tblw"><table><thead><tr><th>IDa</th><th>Produktua</th><th>Kategoria</th><th>Prezioa</th><th>Stocka</th></tr></thead><tbody>
+    <tr><td>1</td><td>Teklatua</td><td>Informatika</td><td>25,50</td><td>15</td></tr><tr><td>2</td><td>Sagua</td><td>Informatika</td><td>12,90</td><td>30</td></tr>
+    <tr><td>3</td><td>Aulkia</td><td>Altzariak</td><td>89,99</td><td>8</td></tr><tr><td>4</td><td>Mahaia</td><td>Altzariak</td><td>150,00</td><td>5</td></tr>
+    <tr><td>5</td><td>Koadernoa</td><td>Papergintza</td><td>3,50</td><td>100</td></tr><tr><td>6</td><td>Boligrafoa</td><td>Papergintza</td><td>1,20</td><td>200</td></tr></tbody></table></div>
+   <div class="qrow"><span>Zenbat eremu ditu taulak?</span><input class="in short" data-answer="5"></div>
+   <div class="qrow"><span>Zenbat erregistro ditu?</span><input class="in short" data-answer="6"></div>
+   <div class="qrow"><span>Zein produktu dago hirugarren erregistroan?</span><input class="in short" data-answer="Aulkia"></div>
+   <div class="qrow"><span>Zein da Mahaiaren prezioa?</span><input class="in short" data-answer="150"></div>
+   <div class="qrow"><span>Zein eremu da identifikatzailea?</span><input class="in short" data-answer="IDa|ID"></div>
+   <div class="qrow"><span>Zenbat balio daude guztira taulan (goiburuak kontuan hartu gabe)?</span><input class="in short" data-answer="30"></div>
+   <div class="qrow"><span>Zenbat produktuk dute 10 unitate baino gutxiago stockean?</span><input class="in short" data-answer="2"></div>
+   <p>Gehitu hiru erregistro berri (zure asmakizunak) eta idatzi hemen:</p>
+   <textarea></textarea>
+  </div>
+ </div>
+
+ <div class="ex" id="ex17">
+  <div class="ex-head"><span class="ex-num">17. ariketa</span><span class="ex-title">Gako primario egokia</span><span class="tag auto">Auto-zuzenketa</span></div>
+  <div class="ex-body">
+   <fieldset class="mc"><legend>a) LANGILEAK taulan, zein da gako primario onena?</legend>
+    <label><input type="radio"> Izena</label><label><input type="radio"> Jaiotze-data</label><label><input type="radio" data-c> Langile-zenbakia</label><label><input type="radio"> Saila</label>
+    <p class="why">Langile-zenbakia ez da errepikatzen. Izena, jaiotze-data eta saila errepika daitezke.</p></fieldset>
+   <fieldset class="mc"><legend>b) PRODUKTUAK taulan, zein da gako primario onena?</legend>
+    <label><input type="radio"> Prezioa</label><label><input type="radio" data-c> Produktuaren kodea</label><label><input type="radio"> Kategoria</label><label><input type="radio"> Kolorea</label>
+    <p class="why">Kodea produktu bakoitzarentzat bakarra da; gainerakoak hainbat produktutan errepikatzen dira.</p></fieldset>
+   <fieldset class="mc"><legend>c) Zergatik ez da “Izena” gako primario ona?</legend>
+    <label><input type="radio"> Luzeegia delako</label><label><input type="radio" data-c> Bi pertsonak izen bera izan dezaketelako</label><label><input type="radio"> Letrak dituelako</label>
+    <p class="why">Gako primarioak ezin du errepikatu, eta izenak errepika daitezke.</p></fieldset>
+   <fieldset class="mc"><legend>d) Gako primarioaren balioa…</legend>
+    <label><input type="radio"> errepika daiteke, beharrezkoa bada</label><label><input type="radio"> hutsik gera daiteke</label><label><input type="radio" data-c> bakarra eta derrigorrezkoa da</label>
+    <p class="why">Gako primarioa ezin da errepikatu (UNIQUE) eta ezin da hutsik geratu (NOT NULL).</p></fieldset>
+  </div>
+ </div>
+
+ <div class="ex" id="ex18">
+  <div class="ex-head"><span class="ex-num">18. ariketa</span><span class="ex-title">Taulak diseinatzea</span><span class="tag open">Idatzizkoa</span><span class="tag xls">Excel</span></div>
+  <div class="ex-body">
+   <p>Diseinatu sei eremuko taula hauek eta gehitu bost erregistro asmatu bakoitzean (Excelen, orri bat taula bakoitzeko): <b>BEZEROAK, LANGILEAK, HORNITZAILEAK, FAKTURAK, PRODUKTUAK</b> eta <b>ESKAERAK</b>. Markatu gako primarioa.</p>
+   <details class="sol"><summary>Adibidea (HORNITZAILEAK)</summary>
+    <table><tr><th>id_hornitzailea</th><th>izena</th><th>IFZ</th><th>hiria</th><th>telefonoa</th><th>emaila</th></tr>
+    <tr><td>1</td><td>Paper Hornidurak SL</td><td>B48000001</td><td>Bilbo</td><td>944000001</td><td>info@paperh.eus</td></tr></table>
+   </details>
+  </div>
+ </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="sec" id="s7">
+ <div class="sec-head"><span class="sec-n">7</span><h2>Datu motak</h2></div>
+ <p class="lead"><span class="term">Datu motak</span> eremu batean zer balio gorde daitezkeen zehazten du. Mota egokia aukeratzeak akatsak murrizten ditu eta kalkuluak errazten ditu.</p>
+ <div class="tblw"><table><thead><tr><th>MySQL mota</th><th>Erabilera</th><th>Adibidea</th></tr></thead><tbody>
+  <tr><td><code>INT</code></td><td>Zenbaki osoak</td><td>150</td></tr>
+  <tr><td><code>DECIMAL(10,2)</code></td><td>Diru-kopuru zehatzak</td><td>1250.50</td></tr>
+  <tr><td><code>VARCHAR(100)</code></td><td>Gehienez 100 karaktereko testua</td><td>Argi SL</td></tr>
+  <tr><td><code>CHAR(5)</code></td><td>Luzera finkoko kodea</td><td>01001</td></tr>
+  <tr><td><code>TEXT</code></td><td>Testu luzea</td><td>Bezeroaren oharrak</td></tr>
+  <tr><td><code>DATE</code></td><td>Data</td><td>2027-01-15</td></tr>
+  <tr><td><code>TIME</code></td><td>Ordua edo denbora-tartea</td><td>08:30:00</td></tr>
+  <tr><td><code>DATETIME</code></td><td>Data eta ordua</td><td>2027-01-15 08:30:00</td></tr>
+  <tr><td><code>BOOLEAN</code></td><td>Egoera logikoa (bai/ez)</td><td>1 / 0</td></tr></tbody></table></div>
+
+ <h3>7.1. Zenbakiak: INT eta DECIMAL</h3>
+ <p><b>INT</b>: hamartarrik gabeko zenbakiak — produktu kopurua, langile kopurua, adina, stocka edo IDa.</p>
+ <p><b>DECIMAL</b>: zehaztasun hamartarra behar duten zenbakiak. Administrazioan oso erabilia da: prezioak, soldatak, fakturen zenbatekoak, deskontuak.</p>
+ <figure class="fig"><img src="img/1-14_decimal.svg" alt="DECIMAL(10,2): 10 digitu guztira, horietatik 8 oso eta 2 hamartar." width="900" height="215" loading="lazy"><figcaption><b>1.14 irudia.</b> DECIMAL(10,2): 10 digitu guztira, horietatik 8 oso eta 2 hamartar.</figcaption></figure>
+
+ <h3>7.2. Testuak: VARCHAR, CHAR eta TEXT</h3>
+ <div class="grid2">
+  <div class="card"><h5>VARCHAR(n)</h5><p>Luzera aldakorreko testua, gehienez <i>n</i> karaktere: izenak, helbideak, emailak, produktuen izenak.</p></div>
+  <div class="card"><h5>CHAR(n)</h5><p>Luzera finkoko testua: posta-kodeak (5), IFZ (9)…</p></div>
+  <div class="card"><h5>TEXT</h5><p>Testu luzeak: oharrak, deskribapenak, gorabeherak.</p></div>
+ </div>
+ <div class="co warn"><span class="co-t">Zenbaki guztiak ez dira zenbakizko datuak</span>
+  <p>Telefonoak, posta-kodeak, IFZ eta IBANak <b>ez dira kalkuluetarako</b> erabiltzen, identifikatzeko baizik. Testu gisa gorde behar dira. <code>01001</code> posta-kodea INT gisa gordez gero, hasierako zeroa galduko litzateke.</p>
+ </div>
+ <figure class="fig"><img src="img/1-15_zero.svg" alt="Gasteizko posta-kodea INT eta CHAR(5) gisa gordeta." width="900" height="230" loading="lazy"><figcaption><b>1.15 irudia.</b> Gasteizko posta-kodea INT eta CHAR(5) gisa gordeta.</figcaption></figure>
+
+ <h3>7.3. Datak eta orduak</h3>
+ <figure class="fig"><img src="img/1-16_date.svg" alt="DATE, TIME eta DATETIME. MySQLn data urtea-hilabetea-eguna ordenan idazten da." width="900" height="205" loading="lazy"><figcaption><b>1.16 irudia.</b> DATE, TIME eta DATETIME. MySQLn data urtea-hilabetea-eguna ordenan idazten da.</figcaption></figure>
+
+ <h3>7.4. Balio logikoak: BOOLEAN</h3>
+ <p>Bi egoera adierazten dituzte: egia/gezurra, bai/ez. Faktura ordainduta = <code>1</code>; ordaindu gabe = <code>0</code>. Bezero aktiboa = <code>1</code>; ez-aktiboa = <code>0</code>.</p>
+ <div class="co tip"><span class="co-t">Jakingarria</span><p>MySQLn <code>BOOLEAN</code> <code>TINYINT(1)</code> motaren sinonimoa da. 0 eta 1 erabiltzen dira, baina beste balioak eragozteko arau gehigarri bat behar da.</p></div>
+
+ <h3>7.5. NULL balioa</h3>
+ <div class="co def"><span class="co-t">Definizioa</span>
+  <p><span class="term">NULL</span> balioak informazioa <b>falta dela edo ezezaguna dela</b> adierazten du. Ez da zeroa, eta ez da testu hutsa.</p>
+ </div>
+ <figure class="fig"><img src="img/1-17_null.svg" alt="Hiru gauza desberdin: 0 (badakigu, ez dago), '' (testua hutsik) eta NULL (ez dakigu)." width="900" height="225" loading="lazy"><figcaption><b>1.17 irudia.</b> Hiru gauza desberdin: 0 (badakigu, ez dago), '' (testua hutsik) eta NULL (ez dakigu).</figcaption></figure>
+ <p>Bezero baten telefonoa ez badakigu, ez dugu telefono faltsurik asmatu behar: NULL utziko dugu.</p>
+
+ <div class="ex" id="ex19">
+  <div class="ex-head"><span class="ex-num">19. ariketa</span><span class="ex-title">Datu mota aukeratzea</span><span class="tag auto">Auto-zuzenketa</span></div>
+  <div class="ex-body">
+   <p>Aukeratu MySQLko mota egokiena eremu bakoitzerako.</p>
+   <div class="qrow"><span>Bezeroaren izena</span><select data-opts="@types" data-answer="VARCHAR"></select></div>
+   <div class="qrow"><span>Produktuaren prezioa</span><select data-opts="@types" data-answer="DECIMAL"></select></div>
+   <div class="qrow"><span>Langilearen soldata</span><select data-opts="@types" data-answer="DECIMAL"></select></div>
+   <div class="qrow"><span>Fakturaren data</span><select data-opts="@types" data-answer="DATE"></select></div>
+   <div class="qrow"><span>Telefonoa</span><select data-opts="@types" data-answer="VARCHAR|CHAR"></select></div>
+   <div class="qrow"><span>Posta-kodea</span><select data-opts="@types" data-answer="CHAR|VARCHAR"></select></div>
+   <div class="qrow"><span>Langile kopurua</span><select data-opts="@types" data-answer="INT"></select></div>
+   <div class="qrow"><span>Produktuaren deskribapen luzea</span><select data-opts="@types" data-answer="TEXT"></select></div>
+   <div class="qrow"><span>Posta elektronikoa</span><select data-opts="@types" data-answer="VARCHAR"></select></div>
+   <div class="qrow"><span>Faktura ordainduta dagoen ala ez</span><select data-opts="@types" data-answer="BOOLEAN"></select></div>
+   <div class="qrow"><span>Jaiotze-data</span><select data-opts="@types" data-answer="DATE"></select></div>
+   <div class="qrow"><span>Stocka (unitateak)</span><select data-opts="@types" data-answer="INT"></select></div>
+   <div class="qrow"><span>IFZ</span><select data-opts="@types" data-answer="CHAR|VARCHAR"></select></div>
+   <div class="qrow"><span>Langilearen sarrera-ordua</span><select data-opts="@types" data-answer="TIME"></select></div>
+   <div class="qrow"><span>Eskaeraren data eta ordua</span><select data-opts="@types" data-answer="DATETIME"></select></div>
+   <div class="qrow"><span>Deskontuaren ehunekoa (adib. 12,5)</span><select data-opts="@types" data-answer="DECIMAL"></select></div>
+   <div class="qrow"><span>IBANa</span><select data-opts="@types" data-answer="VARCHAR|CHAR"></select></div>
+   <div class="qrow"><span>Bezeroari buruzko oharrak</span><select data-opts="@types" data-answer="TEXT"></select></div>
+   <div class="qrow"><span>Produktuaren kodea (adib. TK-0042)</span><select data-opts="@types" data-answer="VARCHAR|CHAR"></select></div>
+   <div class="qrow"><span>Hornitzailearen webgunea</span><select data-opts="@types" data-answer="VARCHAR"></select></div>
+  </div>
+ </div>
+
+ <div class="ex" id="ex20">
+  <div class="ex-head"><span class="ex-num">20. ariketa</span><span class="ex-title">0, testu hutsa ala NULL?</span><span class="tag auto">Auto-zuzenketa</span></div>
+  <div class="ex-body">
+   <div class="qrow"><span>Biltegian produktu horren unitaterik ez dago.</span><select data-opts="@nul" data-answer="0"></select></div>
+   <div class="qrow"><span>Bezeroak ez digu bere telefonoa eman; ez dakigu.</span><select data-opts="@nul" data-answer="NULL"></select></div>
+   <div class="qrow"><span>Faktura honi ez zaio deskonturik aplikatu (0 €).</span><select data-opts="@nul" data-answer="0"></select></div>
+   <div class="qrow"><span>Bezero berriaren jaiotze-data ez da jaso.</span><select data-opts="@nul" data-answer="NULL"></select></div>
+   <div class="qrow"><span>Oharrak eremuan zerbait idatzi eta gero dena ezabatu da.</span><select data-opts="@nul" data-answer="'' (testu hutsa)"></select></div>
+   <div class="qrow"><span>Langile berriaren soldata oraindik ez da erabaki.</span><select data-opts="@nul" data-answer="NULL"></select></div>
+  </div>
+ </div>
+
+ <div class="ex" id="ex21">
+  <div class="ex-head"><span class="ex-num">21. ariketa</span><span class="ex-title">Bilatu datu mota okerrak</span><span class="tag auto">Auto-zuzenketa</span></div>
+  <div class="ex-body">
+   <p>Ikaskide batek BEZEROAK taularen datuen hiztegia egin du, baina <b>lau akats</b> ditu. Sakatu oker dauden <b>motak</b>.</p>
+   <div class="tblw"><table class="find"><thead><tr><th>Eremua</th><th>Mota</th><th>Adibidea</th></tr></thead><tbody>
+    <tr><td>id_bezeroa</td><td class="pk">INT</td><td>1</td></tr>
+    <tr><td>izena</td><td class="pk">VARCHAR(100)</td><td>Argi SL</td></tr>
+    <tr><td>telefonoa</td><td class="pk" data-err>INT</td><td>944111111</td></tr>
+    <tr><td>posta_kodea</td><td class="pk" data-err>INT</td><td>01001</td></tr>
+    <tr><td>alta_data</td><td class="pk" data-err>VARCHAR(20)</td><td>2027-01-15</td></tr>
+    <tr><td>kreditu_muga</td><td class="pk">DECIMAL(10,2)</td><td>3000.00</td></tr>
+    <tr><td>aktiboa</td><td class="pk" data-err>TEXT</td><td>1</td></tr>
+    <tr><td>oharrak</td><td class="pk">TEXT</td><td>Goizez deitu</td></tr></tbody></table></div>
+   <details class="sol"><summary>Zuzenketa</summary><p>telefonoa → VARCHAR(15) · posta_kodea → CHAR(5) · alta_data → DATE · aktiboa → BOOLEAN.</p></details>
+  </div>
+ </div>
+
+ <div class="ex" id="ex22">
+  <div class="ex-head"><span class="ex-num">22. ariketa</span><span class="ex-title">Datuen hiztegia</span><span class="tag open">Idatzizkoa</span><span class="tag xls">Excel</span></div>
+  <div class="ex-body">
+   <p><span class="term">Datuen hiztegiak</span> <span class="es">(diccionario de datos)</span> eremu bakoitzaren izena, mota, deskribapena eta adibidea jasotzen ditu. Sortu BEZEROAK, LANGILEAK eta FAKTURAK tauletarako hiztegia, <b>gutxienez zortzi eremu</b> bakoitzean. Eredua:</p>
+   <div class="tblw"><table><thead><tr><th>Eremua</th><th>Mota</th><th>Deskribapena</th><th>Adibidea</th></tr></thead><tbody>
+    <tr><td>id_produktua</td><td>INT</td><td>Identifikatzailea (GP)</td><td>1</td></tr><tr><td>izena</td><td>VARCHAR(100)</td><td>Produktuaren izena</td><td>Teklatua</td></tr>
+    <tr><td>prezioa</td><td>DECIMAL(10,2)</td><td>Unitateko prezioa</td><td>25.50</td></tr><tr><td>stocka</td><td>INT</td><td>Biltegiko unitateak</td><td>30</td></tr>
+    <tr><td>aktiboa</td><td>BOOLEAN</td><td>Salgai dagoen</td><td>1</td></tr></tbody></table></div>
+  </div>
+ </div>
+
+ <div class="ex" id="ex23">
+  <div class="ex-head"><span class="ex-num">23. ariketa</span><span class="ex-title">Datu moten testa</span><span class="tag auto">Auto-zuzenketa</span></div>
+  <div class="ex-body">
+   <fieldset class="mc"><legend>1. Telefonoa</legend><label><input type="radio"> INT</label><label><input type="radio" data-c> VARCHAR</label><label><input type="radio"> DATE</label><p class="why">Ez da kalkuluetarako; testu gisa gordetzen da (+34 edo zuriuneak ere izan ditzake).</p></fieldset>
+   <fieldset class="mc"><legend>2. 25,95 €</legend><label><input type="radio"> INT</label><label><input type="radio" data-c> DECIMAL</label><label><input type="radio"> BOOLEAN</label><p class="why">Dirua: hamartar zehatzak behar dira.</p></fieldset>
+   <fieldset class="mc"><legend>3. Fakturaren data</legend><label><input type="radio" data-c> DATE</label><label><input type="radio"> INT</label><label><input type="radio"> TEXT</label><p class="why">Data bat da, ordurik gabe.</p></fieldset>
+   <fieldset class="mc"><legend>4. 150 unitate</legend><label><input type="radio"> VARCHAR</label><label><input type="radio"> DATE</label><label><input type="radio" data-c> INT</label><p class="why">Zenbaki osoa da eta kalkuluetan erabiltzen da.</p></fieldset>
+   <fieldset class="mc"><legend>5. Ordainduta dagoen ala ez</legend><label><input type="radio"> DECIMAL</label><label><input type="radio" data-c> BOOLEAN</label><label><input type="radio"> TEXT</label><p class="why">Bi egoera bakarrik: bai (1) edo ez (0).</p></fieldset>
+   <fieldset class="mc"><legend>6. 01001 posta-kodea</legend><label><input type="radio"> INT</label><label><input type="radio"> DECIMAL</label><label><input type="radio" data-c> CHAR(5)</label><p class="why">Luzera finkoa eta hasierako zeroa mantendu behar da.</p></fieldset>
+   <fieldset class="mc"><legend>7. Ohar luzea</legend><label><input type="radio" data-c> TEXT</label><label><input type="radio"> INT</label><label><input type="radio"> TIME</label><p class="why">Testu luzeetarako TEXT.</p></fieldset>
+   <fieldset class="mc"><legend>8. Eskaeraren data eta ordua</legend><label><input type="radio"> DATE</label><label><input type="radio" data-c> DATETIME</label><label><input type="radio"> BOOLEAN</label><p class="why">Data eta ordua batera: DATETIME.</p></fieldset>
+  </div>
+ </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="sec" id="s8">
+ <div class="sec-head"><span class="sec-n">8</span><h2>Datuen kalitatea eta osotasuna</h2></div>
+ <h3>8.1. Zer da datuen kalitatea?</h3>
+ <p>Datuen kalitateak informazioa <b>fidagarria, zuzena eta erabilgarria</b> den adierazten du. Datu okerrek erabaki okerrak eragiten dituzte.</p>
+ <figure class="fig"><img src="img/1-18_quality.svg" alt="Datuen kalitatearen sei ezaugarriak." width="900" height="390" loading="lazy"><figcaption><b>1.18 irudia.</b> Datuen kalitatearen sei ezaugarriak.</figcaption></figure>
+ <h3>8.2. Datuen balidazioa</h3>
+ <p><span class="term">Balidazioak</span> datu batek ezarritako baldintzak betetzen dituen egiaztatzen du, gorde aurretik. Adibidez: katalogoko prezioa ezin da negatiboa izan; fakturaren datak baliozko data izan behar du; bezeroaren IDa ezin da errepikatu.</p>
+ <figure class="fig"><img src="img/1-19_valid.svg" alt="Balidazio-prozesua: araua betetzen bada, datua gorde; bestela, baztertu." width="900" height="258" loading="lazy"><figcaption><b>1.19 irudia.</b> Balidazio-prozesua: araua betetzen bada, datua gorde; bestela, baztertu.</figcaption></figure>
+ <h3>8.3. Datuen osotasuna</h3>
+ <p><span class="term">Osotasunak</span> <span class="es">(integridad)</span> datuak zuzen eta koherente mantentzeko mekanismoak biltzen ditu. MySQLn <b>murriztapenen</b> bidez lortzen da:</p>
+ <div class="tblw"><table><thead><tr><th>Murriztapena</th><th>Funtzioa</th><th>Adibidea</th></tr></thead><tbody>
+  <tr><td><code>NOT NULL</code></td><td>Eremua ezin da hutsik geratu</td><td>Bezeroaren izena</td></tr>
+  <tr><td><code>UNIQUE</code></td><td>Ez du balio errepikaturik onartzen</td><td>Emaila</td></tr>
+  <tr><td><code>PRIMARY KEY</code></td><td>Erregistroa identifikatzen du</td><td>id_bezeroa</td></tr>
+  <tr><td><code>FOREIGN KEY</code></td><td>Taulen arteko loturak zaintzen ditu</td><td>fakturak.bezero_id</td></tr>
+  <tr><td><code>CHECK</code></td><td>Baldintza bat egiaztatzen du</td><td>prezioa ≥ 0</td></tr>
+  <tr><td><code>DEFAULT</code></td><td>Balio lehenetsia jartzen du</td><td>herrialdea = 'Espainia'</td></tr></tbody></table></div>
+ <div class="co tip"><span class="co-t">Oraingoz</span><p>Ez dugu sintaxia ikasiko; garrantzitsuena murriztapen bakoitzak zertarako balio duen ulertzea da. 2. eta 3. asteetan erabiliko ditugu.</p></div>
+
+ <div class="ex" id="ex24">
+  <div class="ex-head"><span class="ex-num">24. ariketa</span><span class="ex-title">Akatsak detektatzea</span><span class="tag auto">Auto-zuzenketa</span><span class="tag open">Idatzizkoa</span></div>
+  <div class="ex-body">
+   <p>Taula honek <b>sei arazo</b> ditu. Sakatu arazoa duten gelaxkak.</p>
+   <div class="tblw"><table class="find"><thead><tr><th>IDa</th><th>Izena</th><th>Emaila</th><th>Hiria</th><th>Adina</th></tr></thead><tbody>
+    <tr><td class="pk">1</td><td class="pk">Ane</td><td class="pk">ane@email.com</td><td class="pk">Bilbo</td><td class="pk">25</td></tr>
+    <tr><td class="pk">2</td><td class="pk">Mikel</td><td class="pk" data-err>mikel.email.com</td><td class="pk">Gasteiz</td><td class="pk">32</td></tr>
+    <tr><td class="pk">3</td><td class="pk">Leire</td><td class="pk">leire@email.com</td><td class="pk">Donostia</td><td class="pk" data-err>-15</td></tr>
+    <tr><td class="pk" data-err>3</td><td class="pk">Jon</td><td class="pk">jon@email.com</td><td class="pk">Bilbo</td><td class="pk">40</td></tr>
+    <tr><td class="pk">5</td><td class="pk" data-err>&nbsp;</td><td class="pk">irati@email.com</td><td class="pk">Getxo</td><td class="pk">28</td></tr>
+    <tr><td class="pk">6</td><td class="pk">Unai</td><td class="pk">unai@email.com</td><td class="pk">Bilbo</td><td class="pk" data-err>250</td></tr>
+    <tr><td class="pk">7</td><td class="pk">Nerea</td><td class="pk">nerea@email.com</td><td class="pk" data-err>bilbao</td><td class="pk">35</td></tr></tbody></table></div>
+   <p>Proposatu balidazio-arau bat arazo bakoitzerako. <b>Ez asmatu falta diren datuak.</b></p>
+   <textarea></textarea>
+   <details class="sol"><summary>Soluzioa</summary>
+    <ul><li><b>mikel.email.com</b>: emaila ez da baliozkoa (@ falta) → baliozkotasuna; araua: emailak @ izan behar du.</li>
+    <li><b>-15</b>: adin negatiboa → zehaztasuna; araua: CHECK adina ≥ 0.</li>
+    <li><b>ID 3 errepikatua</b>: bakartasuna; araua: PRIMARY KEY.</li>
+    <li><b>Izena hutsik</b>: osotasuna; araua: NOT NULL (eta ez asmatu izena!).</li>
+    <li><b>250 urte</b>: zehaztasuna; araua: CHECK adina 16 eta 120 artean.</li>
+    <li><b>bilbao</b>: koherentzia (Bilbo/bilbao); araua: hirien zerrenda itxi bat erabili.</li></ul>
+   </details>
+  </div>
+ </div>
+
+ <div class="ex" id="ex25">
+  <div class="ex-head"><span class="ex-num">25. ariketa</span><span class="ex-title">Zein murriztapen?</span><span class="tag auto">Auto-zuzenketa</span></div>
+  <div class="ex-body">
+   <div class="qrow"><span>Bezero orok izena izan behar du derrigorrez.</span><select data-opts="@cons" data-answer="NOT NULL"></select></div>
+   <div class="qrow"><span>Bi bezerok ezin dute email bera izan.</span><select data-opts="@cons" data-answer="UNIQUE"></select></div>
+   <div class="qrow"><span>Erregistro bakoitza bere IDaren bidez identifikatzen da.</span><select data-opts="@cons" data-answer="PRIMARY KEY"></select></div>
+   <div class="qrow"><span>Faktura bateko bezero_id-ak BEZEROAK taulan existitu behar du.</span><select data-opts="@cons" data-answer="FOREIGN KEY"></select></div>
+   <div class="qrow"><span>Prezioak 0 edo handiagoa izan behar du.</span><select data-opts="@cons" data-answer="CHECK"></select></div>
+   <div class="qrow"><span>Herrialdea idazten ez bada, “Espainia” jarriko da.</span><select data-opts="@cons" data-answer="DEFAULT"></select></div>
+  </div>
+ </div>
+
+ <div class="ex" id="ex26">
+  <div class="ex-head"><span class="ex-num">26. ariketa</span><span class="ex-title">Balidazio-arauak idaztea</span><span class="tag open">Idatzizkoa</span></div>
+  <div class="ex-body">
+   <p>Proposatu arau bat eremu hauetako bakoitzerako: prezioa, stocka, deskontua, bezeroaren IDa, emaila, langilearen izena, fakturaren data, posta-kodea, unitate kopurua eta faktura-zenbakia.</p>
+   <textarea style="min-height:140px"></textarea>
+   <details class="sol"><summary>Adibide-erantzuna (lehen lauak)</summary>
+    <p>Prezioa ≥ 0 · Stocka zenbaki osoa eta ≥ 0 · Deskontua 0 eta 100 artean · Bezeroaren IDa bakarra eta derrigorrezkoa.</p>
+   </details>
+  </div>
+ </div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section class="sec" id="s9">
+ <div class="sec-head"><span class="sec-n">9</span><h2>Datu-baseen segurtasuna</h2></div>
+ <p class="lead">Enpresek informazio konfidentziala gordetzen dute: datu pertsonalak, soldatak, banku-kontuak, kontratuak eta informazio ekonomikoa.</p>
+ <h3>9.1. Segurtasunaren hiru printzipioak</h3>
+ <figure class="fig"><img src="img/1-20_cia.svg" alt="Konfidentzialtasuna, osotasuna eta eskuragarritasuna." width="900" height="330" loading="lazy"><figcaption><b>1.20 irudia.</b> Konfidentzialtasuna, osotasuna eta eskuragarritasuna.</figcaption></figure>
+ <div class="grid2">
+  <div class="card"><h5>Konfidentzialtasuna</h5><p>Baimena duten pertsonek bakarrik eskura dezakete informazioa.</p></div>
+  <div class="card"><h5>Osotasuna</h5><p>Informazioa ez da aldatzen baimenik gabe edo nahi gabe.</p></div>
+  <div class="card"><h5>Eskuragarritasuna</h5><p>Baimendutako erabiltzaileek behar dutenean eskura dezakete informazioa.</p></div>
+ </div>
+ <h3>9.2. Erabiltzaileen baimenak</h3>
+ <p>Langile bakoitzak bere lana egiteko behar duena bakarrik ikusi edo aldatu behar du:</p>
+ <div class="tblw"><table><thead><tr><th>Erabiltzailea</th><th>Bezeroak</th><th>Fakturak</th><th>Stocka</th><th>Nominak</th></tr></thead><tbody>
+  <tr><td>Administrazioa</td><td>Ikusi/aldatu</td><td>Ikusi/aldatu</td><td>Ikusi</td><td>Ez</td></tr>
+  <tr><td>Biltegia</td><td>Ez</td><td>Ez</td><td>Ikusi/aldatu</td><td>Ez</td></tr>
+  <tr><td>Giza baliabideak</td><td>Ez</td><td>Ez</td><td>Ez</td><td>Ikusi/aldatu</td></tr>
+  <tr><td>Zuzendaritza</td><td>Ikusi</td><td>Ikusi</td><td>Ikusi</td><td>Ikusi</td></tr></tbody></table></div>
+ <h3>9.3. Segurtasun-kopiak</h3>
+ <p>Kopiak aldizka egin, toki seguruan gorde eta <b>berreskura daitezkeela egiaztatu</b> behar da. Arau erabilgarri bat 3-2-1 araua da:</p>
+ <figure class="fig"><img src="img/1-21_backup.svg" alt="Segurtasun-kopien 3-2-1 araua." width="900" height="232" loading="lazy"><figcaption><b>1.21 irudia.</b> Segurtasun-kopien 3-2-1 araua.</figcaption></figure>
+ <h3>9.4. Datu pertsonalak (DBEO / RGPD)</h3>
+ <p>Datuak Babesteko Erregelamendu Orokorraren arabera, enpresek:</p>
+ <ul><li>beharrezko datuak <b>bakarrik</b> bildu behar dituzte;</li><li>helburu jakin baterako erabili behar dituzte;</li><li>babestu egin behar dituzte;</li><li>ez dituzte behar baino denbora gehiagoz gorde behar.</li></ul>
+ <div class="co warn"><span class="co-t">Ikasgelan</span><p>Praktika guztietan <b>fikziozko datuak</b> bakarrik erabiliko ditugu. Inoiz ez sartu zure edo beste pertsona baten benetako datuak.</p></div>
+
+ <div class="ex" id="ex27">
+  <div class="ex-head"><span class="ex-num">27. ariketa</span><span class="ex-title">Zein printzipio dago arriskuan?</span><span class="tag auto">Auto-zuzenketa</span></div>
+  <div class="ex-body">
+   <div class="qrow"><span>Langile batek baimenik gabe nominak ikusten ditu.</span><select data-opts="@cia" data-answer="Konfidentzialtasuna"></select></div>
+   <div class="qrow"><span>Norbaitek faktura baten zenbatekoa aldatu du baimenik gabe.</span><select data-opts="@cia" data-answer="Osotasuna"></select></div>
+   <div class="qrow"><span>Zerbitzaria hondatu da eta inork ezin du lanik egin.</span><select data-opts="@cia" data-answer="Eskuragarritasuna"></select></div>
+   <div class="qrow"><span>Bezeroen zerrenda Interneten argitaratu da.</span><select data-opts="@cia" data-answer="Konfidentzialtasuna"></select></div>
+   <div class="qrow"><span>Erregistro batzuk nahi gabe ezabatu dira.</span><select data-opts="@cia" data-answer="Osotasuna|Eskuragarritasuna"></select></div>
+   <div class="qrow"><span>Ez dago segurtasun-kopiarik eta diskoa matxuratu da.</span><select data-opts="@cia" data-answer="Eskuragarritasuna"></select></div>
+   <div class="qrow"><span>Langile batek bere pasahitza lankideekin partekatzen du.</span><select data-opts="@cia" data-answer="Konfidentzialtasuna"></select></div>
+  </div>
+ </div>
+
+ <div class="ex" id="ex28">
+  <div class="ex-head"><span class="ex-num">28. ariketa</span><span class="ex-title">Datu pertsonalak: egia ala gezurra?</span><span class="tag auto">Auto-zuzenketa</span></div>
+  <div class="ex-body">
+   <div class="tf" data-a="G"><span class="tf-q">Bezeroen datu guztiak bildu behar dira, badaezpada ere.</span><p class="why">Gezurra: beharrezko datuak bakarrik bildu behar dira.</p></div>
+   <div class="tf" data-a="E"><span class="tf-q">Datuak helburu jakin baterako bildu behar dira.</span><p class="why">Egia: helburuaren mugaketa printzipioa.</p></div>
+   <div class="tf" data-a="G"><span class="tf-q">Datu pertsonalak betiko gorde daitezke.</span><p class="why">Gezurra: behar den denboran bakarrik gorde behar dira.</p></div>
+   <div class="tf" data-a="E"><span class="tf-q">Kopiak berreskura daitezkeela aldizka probatu behar da.</span><p class="why">Egia: berreskuratu ezin den kopiak ez du ezertarako balio.</p></div>
+   <div class="tf" data-a="G"><span class="tf-q">Pasahitza lankideekin partekatzea praktika ona da lana azkartzeko.</span><p class="why">Gezurra: pasahitzak pertsonalak dira.</p></div>
+   <div class="tf" data-a="E"><span class="tf-q">Ikasgelako praktiketan fikziozko datuak erabiltzen dira.</span><p class="why">Egia.</p></div>
+  </div>
+ </div>
+
+ <div class="ex" id="ex29">
+  <div class="ex-head"><span class="ex-num">29. ariketa</span><span class="ex-title">Hotel baten baimenak</span><span class="tag open">Idatzizkoa</span><span class="tag team">Bikoteka</span></div>
+  <div class="ex-body">
+   <p>Bete hotel baten baimen-taula eta arrazoitu zure erabakiak. Ez dago erantzun bakarra.</p>
+   <div class="tblw"><table><thead><tr><th>Erabiltzailea</th><th>Bezeroak</th><th>Erreserbak</th><th>Fakturak</th><th>Logelen egoera</th><th>Nominak</th></tr></thead><tbody>
+    <tr><td>Harrera</td><td><select data-opts="@perm"></select></td><td><select data-opts="@perm"></select></td><td><select data-opts="@perm"></select></td><td><select data-opts="@perm"></select></td><td><select data-opts="@perm"></select></td></tr>
+    <tr><td>Administrazioa</td><td><select data-opts="@perm"></select></td><td><select data-opts="@perm"></select></td><td><select data-opts="@perm"></select></td><td><select data-opts="@perm"></select></td><td><select data-opts="@perm"></select></td></tr>
+    <tr><td>Garbiketa</td><td><select data-opts="@perm"></select></td><td><select data-opts="@perm"></select></td><td><select data-opts="@perm"></select></td><td><select data-opts="@perm"></select></td><td><select data-opts="@perm"></select></td></tr>
+    <tr><td>Giza baliabideak</td><td><select data-opts="@perm"></select></td><td><select data-opts="@perm"></select></td><td><select data-opts="@perm"></select></td><td><select data-opts="@perm"></select></td><td><select data-opts="@perm"></select></td></tr>
+    <tr><td>Zuzendaritza</td><td><select data-opts="@perm"></select></td><td><select data-opts="@perm"></select></td><td><select data-opts="@perm"></select></td><td><select data-opts="@perm"></select></td><td><select data-opts="@perm"></select></td></tr></tbody></table></div>
+   <textarea placeholder="Arrazoitu: zergatik ikusi/aldatu dezake (edo ez) erabiltzaile bakoitzak informazio bakoitza?"></textarea>
+   <details class="sol"><summary>Proposamen bat</summary>
+    <p>Harrera: bezeroak eta erreserbak ikusi/aldatu, logelen egoera ikusi, fakturak ikusi, nominak ez. Garbiketa: logelen egoera ikusi/aldatu bakarrik. Administrazioa: fakturak ikusi/aldatu, bezeroak eta erreserbak ikusi. Giza baliabideak: nominak bakarrik. Zuzendaritza: dena ikusi.</p>
+   </details>
+  </div>
+ </div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section class="sec" id="s10">
+ <div class="sec-head"><span class="sec-n">10</span><h2>Praktika gidatua: OfiGest SL</h2></div>
+ <p class="lead"><b>OfiGest SL</b> bulegoko materiala, altzariak eta informatika-produktuak saltzen dituen fikziozko enpresa da. Informazio guztia Excel fitxategi bakarrean gordetzen du, eta administrazio-sailak sistema berri bat behar du. Zu zara arduraduna.</p>
+ <div class="tblw"><table><thead><tr><th>Faktura</th><th>Bezeroa</th><th>Hiria</th><th>Produktua</th><th>Unit.</th><th>Prezioa (€)</th></tr></thead><tbody>
+  <tr><td>F001</td><td>Argi SL</td><td>Bilbo</td><td>Teklatua</td><td>2</td><td>25</td></tr><tr><td>F002</td><td>Mendi SL</td><td>Gasteiz</td><td>Sagua</td><td>5</td><td>15</td></tr>
+  <tr><td>F003</td><td>Argi SL</td><td>Bilbo</td><td>Monitorea</td><td>1</td><td>150</td></tr><tr><td>F004</td><td>Itsaso SL</td><td>Donostia</td><td>Aulkia</td><td>3</td><td>90</td></tr>
+  <tr><td>F005</td><td>Mendi SL</td><td>Gasteiz</td><td>Teklatua</td><td>4</td><td>25</td></tr><tr><td>F006</td><td>Argi SL</td><td>Bilbo</td><td>Sagua</td><td>2</td><td>15</td></tr>
+  <tr><td>F007</td><td>Itsaso SL</td><td>Donostia</td><td>Monitorea</td><td>2</td><td>150</td></tr><tr><td>F008</td><td>Argi SL</td><td>Bilbo</td><td>Aulkia</td><td>1</td><td>90</td></tr>
+  <tr><td>F009</td><td>Mendi SL</td><td>Gasteiz</td><td>Sagua</td><td>3</td><td>15</td></tr><tr><td>F010</td><td>Itsaso SL</td><td>Donostia</td><td>Teklatua</td><td>2</td><td>25</td></tr></tbody></table></div>
+ <p>Lehenik, sortu taula hau Excelen. Ondoren, egin A–D urratsak.</p>
+
+ <div class="ex" id="ex30">
+  <div class="ex-head"><span class="ex-num">30. ariketa</span><span class="ex-title">A. Hasierako datuak aztertzea</span><span class="tag auto">Auto-zuzenketa</span></div>
+  <div class="ex-body">
+   <div class="qrow"><span>Zenbat eremu ditu taulak?</span><input class="in short" data-answer="6"></div>
+   <div class="qrow"><span>Zenbat erregistro ditu?</span><input class="in short" data-answer="10"></div>
+   <div class="qrow"><span>Zenbat bezero desberdin daude?</span><input class="in short" data-answer="3"></div>
+   <div class="qrow"><span>Zenbat produktu desberdin daude?</span><input class="in short" data-answer="4"></div>
+   <div class="qrow"><span>Zenbat aldiz agertzen da “Argi SL”?</span><input class="in short" data-answer="4"></div>
+   <p>Erantzun idatziz: zer gertatuko litzateke Argi SLk hiria aldatuko balu? Eta teklatuaren katalogoko prezioa 28 € bihurtuko balitz? Iraganeko fakturen prezioa aldatu behar al da?</p>
+   <textarea></textarea>
+   <details class="sol"><summary>Orientabidea</summary><p>Hiria lau errenkadatan aldatu beharko litzateke (bat ahazteko arriskua). Katalogoko prezioa aldatzean, iraganeko fakturek <b>salmenta-uneko prezioa</b> mantendu behar dute: faktura bat dokumentu historikoa da.</p></details>
+  </div>
+ </div>
+
+ <div class="ex" id="ex31">
+  <div class="ex-head"><span class="ex-num">31. ariketa</span><span class="ex-title">B. Kalkuluak Excelen</span><span class="tag auto">Auto-zuzenketa</span><span class="tag xls">Excel</span></div>
+  <div class="ex-body">
+   <p>Gehitu <b>Zenbatekoa = Unitateak × Prezioa</b> zutabea eta kalkulatu:</p>
+   <div class="qrow"><span>Fakturazio osoa (€)</span><input class="in short" data-answer="1160|1.160"></div>
+   <div class="qrow"><span>Fakturen batez besteko zenbatekoa (€)</span><input class="in short" data-answer="116"></div>
+   <div class="qrow"><span>Argi SLren fakturazioa (€)</span><input class="in short" data-answer="320"></div>
+   <div class="qrow"><span>Mendi SLren fakturazioa (€)</span><input class="in short" data-answer="220"></div>
+   <div class="qrow"><span>Itsaso SLren fakturazioa (€)</span><input class="in short" data-answer="620"></div>
+   <div class="qrow"><span>Saguaren unitateak guztira</span><input class="in short" data-answer="10"></div>
+   <div class="qrow"><span>Teklatuaren unitateak guztira</span><input class="in short" data-answer="8"></div>
+   <div class="co tip"><span class="co-t">Laguntza</span><p><code>=E2*F2</code> zenbatekoa kalkulatzeko · <code>=SUMAR.SI(B2:B11;"Argi SL";G2:G11)</code> bezero baten fakturazioa kalkulatzeko.</p></div>
+   <p>Sortu bi grafiko: <b>bezero bakoitzaren fakturazioa</b> eta <b>produktu bakoitzeko unitateak</b>.</p>
+  </div>
+ </div>
+
+ <div class="ex" id="ex32">
+  <div class="ex-head"><span class="ex-num">32. ariketa</span><span class="ex-title">C. Informazioa berrantolatzea</span><span class="tag auto">Auto-zuzenketa</span><span class="tag xls">Excel</span></div>
+  <div class="ex-body">
+   <p>Informazioa hiru taulatan banatuko dugu (eredu sinplifikatua: faktura bakoitzean produktu bakarra).</p>
+   <figure class="fig"><img src="img/1-22_ofigest.svg" alt="OfiGest-en diseinu berria: hiru taula, identifikatzaileen bidez lotuta." width="900" height="330" loading="lazy"><figcaption><b>1.22 irudia.</b> OfiGest-en diseinu berria: hiru taula, identifikatzaileen bidez lotuta.</figcaption></figure>
+   <p>Zein taulatan joango litzateke eremu bakoitza?</p>
+   <div class="qrow"><span>Bezeroaren izena</span><select data-opts="@tbl3" data-answer="BEZEROAK"></select></div>
+   <div class="qrow"><span>Bezeroaren hiria</span><select data-opts="@tbl3" data-answer="BEZEROAK"></select></div>
+   <div class="qrow"><span>Produktuaren izena</span><select data-opts="@tbl3" data-answer="PRODUKTUAK"></select></div>
+   <div class="qrow"><span>Katalogoko egungo prezioa</span><select data-opts="@tbl3" data-answer="PRODUKTUAK"></select></div>
+   <div class="qrow"><span>Saldutako unitateak</span><select data-opts="@tbl3" data-answer="FAKTURAK"></select></div>
+   <div class="qrow"><span>Salmenta-uneko prezioa</span><select data-opts="@tbl3" data-answer="FAKTURAK"></select></div>
+   <div class="qrow"><span>bezero_id (nork erosi duen)</span><select data-opts="@tbl3" data-answer="FAKTURAK"></select></div>
+   <div class="qrow"><span>produktu_id (zer saldu den)</span><select data-opts="@tbl3" data-answer="FAKTURAK"></select></div>
+   <p>Orain, sortu Excelen hiru orri (BEZEROAK, PRODUKTUAK, FAKTURAK) eta bete datuekin.</p>
+   <details class="sol"><summary>Zergatik dago prezioa bi lekutan?</summary><p><b>egungo_prezioa</b> (PRODUKTUAK) katalogoko prezioa da eta alda daiteke. <b>salmenta_prezioa</b> (FAKTURAK) saldu zen uneko prezioa da eta ez da aldatu behar. Ez da erredundantzia: bi datu desberdin dira.</p></details>
+  </div>
+ </div>
+
+ <div class="ex" id="ex33">
+  <div class="ex-head"><span class="ex-num">33. ariketa</span><span class="ex-title">D. Datuen hiztegia eta E. Ondorioak</span><span class="tag open">Idatzizkoa</span></div>
+  <div class="ex-body">
+   <p><b>D.</b> Worden, azaldu taula bakoitzaren helburua eta eremu bakoitzaren mota eta adibide bat (datuen hiztegia).</p>
+   <p><b>E.</b> Idatzi hamar lerro gutxienez: hasierako arazoak, taulak banatzearen abantailak, eta MySQL zein Excel noiz erabiliko zenituzkeen.</p>
+   <textarea style="min-height:160px"></textarea>
+  </div>
+ </div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section class="sec" id="s11">
+ <div class="sec-head"><span class="sec-n">11</span><h2>Amaierako jarduera integratzailea</h2></div>
+ <div class="ex" id="ex34">
+  <div class="ex-head"><span class="ex-num">34. ariketa</span><span class="ex-title">Enpresa baten informazio-sistema diseinatzea</span><span class="tag open">Proiektua</span><span class="tag xls">Excel + Word</span></div>
+  <div class="ex-body">
+   <p>Administrazio-teknikaria zara. Aukeratu enpresa mota bat: <b>arropa-denda, hotela, gimnasioa, albaitaritza-klinika, bidaia-agentzia</b> edo <b>autoen kontzesionarioa</b>.</p>
+   <ol class="qs">
+    <li>Deskribatu enpresa: izena, jarduera, kokapena, langileak eta zerbitzuak.</li>
+    <li>Identifikatu informazio-beharrak eta nork erabiltzen duen informazio bakoitza.</li>
+    <li>Diseinatu gutxienez <b>lau taula</b>, <b>bost eremu</b> bakoitzean, gako primarioa adierazita.</li>
+    <li>Aukeratu eta arrazoitu eremu bakoitzaren datu mota (datuen hiztegia).</li>
+    <li>Sortu Excelen gutxienez <b>hamar erregistro asmatu</b> taula bakoitzean.</li>
+    <li>Aztertu konfidentzialtasuna: egin baimen-taula bat.</li>
+    <li>Idatzi Word txostena: azala, aurkibidea, taulak eta ondorioak.</li>
+   </ol>
+   <div class="grid2">
+    <div><h4>Entregatu beharrekoak</h4>
+     <table><tr><th>Fitxategia</th><th>Edukia</th></tr><tr><td>Enpresa_Datuak.xlsx</td><td>Taulak eta erregistroak</td></tr><tr><td>Enpresa_Txostena.docx</td><td>Proposamena</td></tr><tr><td>Enpresa_Diagrama.pdf</td><td>Taulen eskema (OfiGest-en irudia bezalakoa)</td></tr></table>
+     <div class="co tip"><span class="co-t">Oharra</span><p>Oraindik ez da MySQL erabili behar. Diseinu hau 2. eta 3. asteetan MySQLra eramango dugu.</p></div>
+    </div>
+    <div><h4>Ebaluazioa</h4>
+     <table class="rubric"><tr><th>Atala</th><th>Puntuak</th></tr><tr><td>Enpresaren deskribapena</td><td>1</td></tr><tr><td>Informazio-beharrak</td><td>1</td></tr><tr><td>Taulen diseinua</td><td>2</td></tr><tr><td>Eremuak</td><td>1,5</td></tr><tr><td>Datu motak</td><td>1,5</td></tr><tr><td>Erregistroen kalitatea</td><td>1</td></tr><tr><td>Segurtasuna</td><td>1</td></tr><tr><td>Aurkezpena</td><td>1</td></tr><tr><td><b>Guztira</b></td><td><b>10</b></td></tr></table>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section class="sec" id="s12">
+ <div class="sec-head"><span class="sec-n">12</span><h2>Autoebaluazioa</h2></div>
+ <div class="ex" id="ex35">
+  <div class="ex-head"><span class="ex-num">35. ariketa</span><span class="ex-title">Gaiaren testa (15 galdera)</span><span class="tag auto">Auto-zuzenketa</span></div>
+  <div class="ex-body">
+   <fieldset class="mc"><legend>1. Zer da datu-base bat?</legend><label><input type="radio"> Grafikoak egiteko programa bat</label><label><input type="radio" data-c> Datuen multzo antolatua</label><label><input type="radio"> Testu-prozesadore bat</label><p class="why">Datuen multzo antolatua, gorde, kontsultatu eta kudeatzeko.</p></fieldset>
+   <fieldset class="mc"><legend>2. Zer da erregistro bat?</legend><label><input type="radio"> Zutabe bat</label><label><input type="radio"> Eremu baten izena</label><label><input type="radio" data-c> Errenkada bat</label><p class="why">Erregistroa = errenkada: elementu bati buruzko datu guztiak.</p></fieldset>
+   <fieldset class="mc"><legend>3. Zer da eremu bat?</legend><label><input type="radio" data-c> Zutabe bat</label><label><input type="radio"> Datu-base bat</label><label><input type="radio"> Errenkada bat</label><p class="why">Eremua = zutabea: atributu bat.</p></fieldset>
+   <fieldset class="mc"><legend>4. Zer da MySQL?</legend><label><input type="radio"> Kalkulu-orri bat</label><label><input type="radio" data-c> DBKS bat</label><label><input type="radio"> Sistema eragile bat</label><p class="why">Datu-baseak kudeatzeko sistema erlazionala.</p></fieldset>
+   <fieldset class="mc"><legend>5. Zertarako da SQL?</legend><label><input type="radio"> Irudiak editatzeko</label><label><input type="radio"> Aurkezpenak egiteko</label><label><input type="radio" data-c> Datu-baseekin komunikatzeko</label><p class="why">SQL datu-base erlazionalen lengoaia da.</p></fieldset>
+   <fieldset class="mc"><legend>6. Zein mota erabiltzen da dirurako?</legend><label><input type="radio" data-c> DECIMAL</label><label><input type="radio"> BOOLEAN</label><label><input type="radio"> DATE</label><p class="why">DECIMAL: hamartar zehatzak.</p></fieldset>
+   <fieldset class="mc"><legend>7. Zein mota bezero baten izenerako?</legend><label><input type="radio"> INT</label><label><input type="radio" data-c> VARCHAR</label><label><input type="radio"> TIME</label><p class="why">Luzera aldakorreko testua.</p></fieldset>
+   <fieldset class="mc"><legend>8. Zer adierazten du NULL balioak?</legend><label><input type="radio"> Zero</label><label><input type="radio"> Testu hutsa</label><label><input type="radio" data-c> Balioa falta dela</label><p class="why">NULL = ez dakigu / falta da.</p></fieldset>
+   <fieldset class="mc"><legend>9. Zer da erredundantzia?</legend><label><input type="radio" data-c> Informazioa alferrik errepikatzea</label><label><input type="radio"> Datuak ordenatzea</label><label><input type="radio"> Segurtasun-kopia egitea</label><p class="why">Datu bera hainbat lekutan gordetzea.</p></fieldset>
+   <fieldset class="mc"><legend>10. Zertarako da gako primarioa?</legend><label><input type="radio"> Grafikoak egiteko</label><label><input type="radio" data-c> Erregistro bakoitza identifikatzeko</label><label><input type="radio"> Testua formateatzeko</label><p class="why">Erregistroa modu bakarrean identifikatzen du.</p></fieldset>
+   <fieldset class="mc"><legend>11. Zer da konfidentzialtasuna?</legend><label><input type="radio"> Datuak ezabatzea</label><label><input type="radio"> Datuak ordenatzea</label><label><input type="radio" data-c> Baimena dutenek bakarrik sartzea</label><p class="why">Baimendutako sarbidea bakarrik.</p></fieldset>
+   <fieldset class="mc"><legend>12. Zertarako da segurtasun-kopia?</legend><label><input type="radio" data-c> Datuak berreskuratzeko</label><label><input type="radio"> Inprimatzeko</label><label><input type="radio"> Kalkuluak egiteko</label><p class="why">Galera baten ondoren datuak berreskuratzeko.</p></fieldset>
+   <fieldset class="mc"><legend>13. Zein mota posta-koderako?</legend><label><input type="radio"> DECIMAL</label><label><input type="radio" data-c> CHAR edo VARCHAR</label><label><input type="radio"> BOOLEAN</label><p class="why">Testua: hasierako zeroa mantentzeko.</p></fieldset>
+   <fieldset class="mc"><legend>14. Zer da MySQL Workbench?</legend><label><input type="radio"> Nominak egiteko programa</label><label><input type="radio"> Sistema eragile bat</label><label><input type="radio" data-c> Interfaze grafiko bat</label><p class="why">MySQL Serverrekin lan egiteko interfaze grafikoa.</p></fieldset>
+   <fieldset class="mc"><legend>15. Zein da datuen kalitatearen ezaugarri bat?</legend><label><input type="radio" data-c> Zehaztasuna</label><label><input type="radio"> Kolorea</label><label><input type="radio"> Letra-tamaina</label><p class="why">Zehaztasuna: datuak errealitatearekin bat etortzea.</p></fieldset>
+  </div>
+ </div>
+
+ <div class="ex" id="ex36">
+  <div class="ex-head"><span class="ex-num">36. ariketa</span><span class="ex-title">Egia ala gezurra?</span><span class="tag auto">Auto-zuzenketa</span></div>
+  <div class="ex-body">
+   <p>Sakatu <b>E</b> (egia) edo <b>G</b> (gezurra). Gezurra bada, pentsatu nola zuzenduko zenukeen esaldia.</p>
+   <div class="tf" data-a="G"><span class="tf-q">1. Zutabeei erregistroak deitzen zaie.</span><p class="why">Zutabeak eremuak dira; errenkadak, erregistroak.</p></div>
+   <div class="tf" data-a="G"><span class="tf-q">2. MySQL eta Workbench gauza bera dira.</span><p class="why">MySQL DBKSa da; Workbench, interfaze grafikoa.</p></div>
+   <div class="tf" data-a="E"><span class="tf-q">3. Datu-base erlazional batek hainbat taula izan ditzake.</span><p class="why">Bai, eta haien artean lotuta daude.</p></div>
+   <div class="tf" data-a="G"><span class="tf-q">4. Telefonoak beti INT motakoak dira.</span><p class="why">Testu gisa gordetzen dira (VARCHAR).</p></div>
+   <div class="tf" data-a="E"><span class="tf-q">5. DECIMAL egokia da dirurako.</span><p class="why">Bai, hamartar zehatzak gordetzen ditu.</p></div>
+   <div class="tf" data-a="G"><span class="tf-q">6. NULL eta zero berdinak dira.</span><p class="why">0 = badakigu, ez dago; NULL = ez dakigu.</p></div>
+   <div class="tf" data-a="G"><span class="tf-q">7. Langile guztiek informazio guztia ikusi behar dute.</span><p class="why">Bakoitzak bere lanerako behar duena bakarrik.</p></div>
+   <div class="tf" data-a="E"><span class="tf-q">8. Segurtasun-kopiek informazioa berreskuratzen laguntzen dute.</span><p class="why">Horretarako dira.</p></div>
+   <div class="tf" data-a="E"><span class="tf-q">9. Excel eta MySQL batera erabil daitezke.</span><p class="why">Tresna osagarriak dira.</p></div>
+   <div class="tf" data-a="E"><span class="tf-q">10. Gako primarioak erregistroa identifikatzen du.</span><p class="why">Modu bakarrean.</p></div>
+   <div class="tf" data-a="E"><span class="tf-q">11. Erredundantziak inkoherentziak sor ditzake.</span><p class="why">Kopia bat eguneratu eta bestea ez.</p></div>
+   <div class="tf" data-a="G"><span class="tf-q">12. DATE izenetarako erabiltzen da.</span><p class="why">DATE datetarako da; izenetarako VARCHAR.</p></div>
+   <div class="tf" data-a="E"><span class="tf-q">13. Datu-base bateko datuak kontsultatu eta aldatu daitezke.</span><p class="why">Bai: gehitu, kontsultatu, aldatu, ezabatu.</p></div>
+   <div class="tf" data-a="E"><span class="tf-q">14. Balidazioak akatsak murrizten ditu.</span><p class="why">Datu okerrak gorde aurretik baztertzen ditu.</p></div>
+   <div class="tf" data-a="G"><span class="tf-q">15. Praktiketan benetako datu pertsonalak behar dira.</span><p class="why">Fikziozko datuak erabiltzen dira.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section class="sec" id="s13">
+ <div class="sec-head"><span class="sec-n">13</span><h2>Hiztegi teknikoa</h2></div>
+ <input id="gsearch" class="in" placeholder="Bilatu terminoa (euskaraz, gaztelaniaz edo ingelesez)…" aria-label="Bilatu hiztegian">
+ <div class="tblw"><table id="gloss"><thead><tr><th>Euskara</th><th>Gaztelania</th><th>Ingelesa</th></tr></thead><tbody>
+  <tr><td>Datua</td><td>Dato</td><td>Data</td></tr><tr><td>Informazioa</td><td>Información</td><td>Information</td></tr>
+  <tr><td>Datu-basea</td><td>Base de datos</td><td>Database</td></tr><tr><td>DBKS</td><td>SGBD</td><td>DBMS</td></tr>
+  <tr><td>Taula</td><td>Tabla</td><td>Table</td></tr><tr><td>Eremua</td><td>Campo</td><td>Field</td></tr>
+  <tr><td>Erregistroa</td><td>Registro</td><td>Record</td></tr><tr><td>Errenkada</td><td>Fila</td><td>Row</td></tr>
+  <tr><td>Zutabea</td><td>Columna</td><td>Column</td></tr><tr><td>Balioa</td><td>Valor</td><td>Value</td></tr>
+  <tr><td>Datu mota</td><td>Tipo de dato</td><td>Data type</td></tr><tr><td>Gako primarioa</td><td>Clave primaria</td><td>Primary key</td></tr>
+  <tr><td>Kanpo-gakoa</td><td>Clave foránea</td><td>Foreign key</td></tr><tr><td>Erlazioa</td><td>Relación</td><td>Relationship</td></tr>
+  <tr><td>Kontsulta</td><td>Consulta</td><td>Query</td></tr><tr><td>Zerbitzaria</td><td>Servidor</td><td>Server</td></tr>
+  <tr><td>Erabiltzailea</td><td>Usuario</td><td>User</td></tr><tr><td>Pasahitza</td><td>Contraseña</td><td>Password</td></tr>
+  <tr><td>Baimena</td><td>Permiso</td><td>Permission</td></tr><tr><td>Segurtasun-kopia</td><td>Copia de seguridad</td><td>Backup</td></tr>
+  <tr><td>Datuen osotasuna</td><td>Integridad de datos</td><td>Data integrity</td></tr><tr><td>Datuen balidazioa</td><td>Validación de datos</td><td>Data validation</td></tr>
+  <tr><td>Erredundantzia</td><td>Redundancia</td><td>Redundancy</td></tr><tr><td>Inkoherentzia</td><td>Incoherencia</td><td>Inconsistency</td></tr>
+  <tr><td>Formularioa</td><td>Formulario</td><td>Form</td></tr><tr><td>Txostena</td><td>Informe</td><td>Report</td></tr>
+  <tr><td>Inportatu</td><td>Importar</td><td>Import</td></tr><tr><td>Esportatu</td><td>Exportar</td><td>Export</td></tr>
+  <tr><td>Murriztapena</td><td>Restricción</td><td>Constraint</td></tr><tr><td>Balio lehenetsia</td><td>Valor predeterminado</td><td>Default value</td></tr>
+  <tr><td>Datuen hiztegia</td><td>Diccionario de datos</td><td>Data dictionary</td></tr><tr><td>Konfidentzialtasuna</td><td>Confidencialidad</td><td>Confidentiality</td></tr>
+  <tr><td>Eskuragarritasuna</td><td>Disponibilidad</td><td>Availability</td></tr></tbody></table></div>
+</section>
+
+<!-- ============ 14 ============ -->
+<section class="sec" id="s14">
+ <div class="sec-head"><span class="sec-n">14</span><h2>Ikasitakoaren egiaztapena</h2></div>
+ <p>Markatu lortu dituzun helburuak. <b id="ckTxt">0</b> lortuta.</p>
+ <div class="meter"><i id="ckBar"></i></div>
+ <label class="check"><input type="checkbox"> Datuak eta informazioa bereizten ditut.</label>
+ <label class="check"><input type="checkbox"> Enpresek datu-baseak zergatik erabiltzen dituzten ulertzen dut.</label>
+ <label class="check"><input type="checkbox"> Datu-basea eta DBKSa bereizten ditut.</label>
+ <label class="check"><input type="checkbox"> Excel eta MySQL alderatzen ditut eta bakoitza noiz erabili badakit.</label>
+ <label class="check"><input type="checkbox"> Taulak, eremuak, erregistroak eta balioak identifikatzen ditut.</label>
+ <label class="check"><input type="checkbox"> Gako primario egoki bat aukeratzen dut.</label>
+ <label class="check"><input type="checkbox"> Eremu bakoitzerako datu mota egokia aukeratzen dut.</label>
+ <label class="check"><input type="checkbox"> NULL, 0 eta testu hutsa bereizten ditut.</label>
+ <label class="check"><input type="checkbox"> Informazio errepikatua identifikatzen dut eta taulak banatzen ditut.</label>
+ <label class="check"><input type="checkbox"> Kalitate-arazoak identifikatzen ditut eta balidazio-arauak proposatzen ditut.</label>
+ <label class="check"><input type="checkbox"> Segurtasunaren hiru printzipioak eta baimenen garrantzia ulertzen ditut.</label>
+
+ <details class="sol teacher" style="margin-top:28px"><summary>Irakaslearentzako orientabideak</summary>
+  <div class="tblw"><table><thead><tr><th>Saioa</th><th>Edukiak</th><th>Min.</th><th>Lehentasunezko ariketak</th></tr></thead><tbody>
+   <tr><td>1</td><td>Aurkezpena · 1–2 atalak</td><td>60</td><td>1–5 (6 etxerako)</td></tr>
+   <tr><td>2</td><td>3–4 atalak: datu-baseak eta DBKSa</td><td>60</td><td>7, 8, 11–13 (9–10 etxerako)</td></tr>
+   <tr><td>3</td><td>5. atala: Excel eta MySQL</td><td>60</td><td>14, 15</td></tr>
+   <tr><td>4</td><td>6. atala: egitura eta gako primarioa</td><td>60</td><td>16–18</td></tr>
+   <tr><td>5</td><td>7. atala: datu motak</td><td>60</td><td>19–21, 23 (22 etxerako)</td></tr>
+   <tr><td>6</td><td>8–9 atalak: kalitatea eta segurtasuna</td><td>60</td><td>24, 25, 27, 28 (26, 29 aukerakoak)</td></tr>
+   <tr><td>7</td><td>OfiGest praktika · autoebaluazioa</td><td>60</td><td>30–32, 35–36 (33 etxerako)</td></tr></tbody></table></div>
+  <p>420 minutu guztira. Ez dira ariketa guztiak zazpi orduetan amaitu behar. 34. jarduera integratzailea 2. astean jarrai daiteke (taulen diseinua). Gakoak eta murriztapenak sarrera gisa lantzen dira, sintaxia buruz ikasi gabe.</p>
+ </details>
+</section>
+
+<footer>1. Gaia · Datu-baseak enpresan · Ofimatika eta informazioaren prozesamendua · Ikaslearen liburu digitala</footer>
+</main>
+</div>
+
+<div id="lb" role="dialog" aria-label="Irudia handituta"><div class="box"><div class="in"></div><div class="cap"></div></div>
+<script src="js/liburua.js"></script>
+</body>
+</html>
